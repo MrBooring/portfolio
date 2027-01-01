@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
 import 'package:portfolio/data/portfolio_content.dart';
+import 'package:portfolio/features/navigation/nav_bar.dart';
 
 void setWidth(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 900);
@@ -52,7 +53,12 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Experience').first);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavBar),
+        matching: find.text('Experience'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(scrollOffset(tester), greaterThan(0));
@@ -72,6 +78,19 @@ void main() {
 
     expect(find.byType(ListTile), findsNothing);
     expect(scrollOffset(tester), greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('mobile menu animates open with motion on', (tester) async {
+    setWidth(tester, 360);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(seconds: 2));
+
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.widgetWithText(ListTile, 'Skills'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

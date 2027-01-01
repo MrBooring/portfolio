@@ -36,6 +36,47 @@ class _NavBarState extends State<NavBar> {
     widget.onSelected(section);
   }
 
+  Widget _menu(BuildContext context, bool open) {
+    final theme = Theme.of(context);
+    final content = open
+        ? ConstrainedBox(
+            // Keeps the menu reachable on short landscape screens.
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height -
+                  AppSpacing.navHeight * 2,
+            ),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: Column(
+                children: [
+                  for (final section in _links)
+                    ListTile(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: context.pageGutter,
+                      ),
+                      title: Text(
+                        section.label,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      selected: section == widget.active,
+                      onTap: () => _select(section),
+                    ),
+                ],
+              ),
+            ),
+          )
+        : const SizedBox(width: double.infinity);
+
+    // AnimatedSize asserts with a zero duration, so leave it out entirely.
+    if (context.reduceMotion) return content;
+    return AnimatedSize(
+      duration: AppMotion.medium,
+      curve: AppMotion.standard,
+      alignment: Alignment.topCenter,
+      child: content,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -94,39 +135,7 @@ class _NavBarState extends State<NavBar> {
                   ),
                 ),
               ),
-              AnimatedSize(
-                duration: context.motion(AppMotion.medium),
-                curve: AppMotion.standard,
-                alignment: Alignment.topCenter,
-                child: menuOpen
-                    ? ConstrainedBox(
-                        // Keeps the menu reachable on short landscape screens.
-                        constraints: BoxConstraints(
-                          maxHeight: MediaQuery.sizeOf(context).height -
-                              AppSpacing.navHeight * 2,
-                        ),
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                          child: Column(
-                            children: [
-                              for (final section in _links)
-                                ListTile(
-                                  contentPadding: EdgeInsets.symmetric(
-                                    horizontal: context.pageGutter,
-                                  ),
-                                  title: Text(
-                                    section.label,
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  selected: section == widget.active,
-                                  onTap: () => _select(section),
-                                ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : const SizedBox(width: double.infinity),
-              ),
+              _menu(context, menuOpen),
             ],
           ),
         ),
