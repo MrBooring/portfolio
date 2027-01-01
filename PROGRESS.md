@@ -6,7 +6,7 @@ Title: Software Engineer | Flutter & Mobile/Web Engineering.
 
 ## Status
 - [x] Phase 0: repository inspection and plan
-- [ ] Phase 1: foundation and design system (code written; waiting on CI)
+- [x] Phase 1: foundation and design system (CI green; not yet checked visually)
 - [ ] Phase 2: hero and navigation
 - [ ] Phase 3: about and experience
 - [ ] Phase 4: projects and skills
@@ -81,8 +81,9 @@ if unused. No `flutter_animate` or `google_fonts` (bundle font files instead).
 
 ## Verification
 The Claude session cannot download the Flutter SDK or pub packages (network policy).
-Phase 1 adds a GitHub Actions workflow running `flutter analyze`, `flutter test` and
+A GitHub Actions workflow runs `flutter analyze`, `flutter test` and
 `flutter build web`. A phase is complete only when it passes.
+CI build artifacts cannot be downloaded from the session either.
 
 ## Known issues
 - `features/preview/` is temporary; Phase 2 deletes it.
@@ -95,6 +96,6 @@ Phase 1 adds a GitHub Actions workflow running `flutter analyze`, `flutter test`
 3. Is there a link for the open-source theming contribution?
 
 ## Next steps
-1. Confirm the CI run on `phase-1-foundation` is green.
+1. Owner: run `flutter run -d chrome` on `phase-1-foundation` and check it visually.
 2. Phase 2 (after approval): responsive navigation, hero, load animations, background,
    CTAs and social links.
