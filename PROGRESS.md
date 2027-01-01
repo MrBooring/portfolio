@@ -6,12 +6,12 @@ Title: Software Engineer | Flutter & Mobile/Web Engineering.
 
 ## Status
 - [x] Phase 0: repository inspection and plan
-- [ ] Phase 1: foundation and design system
+- [ ] Phase 1: foundation and design system (code written; waiting on CI)
 - [ ] Phase 2: hero and navigation
 - [ ] Phase 3: about and experience
 - [ ] Phase 4: projects and skills
 - [ ] Phase 5: achievements, education, contact, footer
-- [ ] Phase 6: motion polish, responsiveness, accessibility, deployment
+- [ ] Phase 6: motion polish, responsiveness, accessibility, deployment readiness
 
 Work one phase at a time. Never start the next one without approval.
 
@@ -22,9 +22,8 @@ Work one phase at a time. Never start the next one without approval.
 - Stable channel, revision `fd84ba6d`. Dart `^3.14.4`, Flutter `>=3.47.0`.
 - Imports Material from `package:material_ui` (standalone), not `package:flutter/material.dart`.
   All new code and dependencies must be compatible: the two sets of types do not mix.
-- `test/widget_test.dart` is the counter test and must be replaced in Phase 1.
-- `.idea/` and `portfolio.iml` are committed; remove from tracking in Phase 1.
-- No CI or deployment configuration.
+- `.idea/` and `portfolio.iml` are committed; left as they are.
+- CI: `.github/workflows/ci.yml`. No deployment configuration (owner will deploy later).
 
 ### Old site (`MrBooring/mrbooring.github.io`)
 - `source` branch: Flutter app. `main` branch: built output served by GitHub Pages at the root (`/`).
@@ -72,11 +71,12 @@ if unused. No `flutter_animate` or `google_fonts` (bundle font files instead).
 
 ## Content rules
 - Timeline: Mphasis, Kranti Dynamics (both roles). Pisyst India, Full Stack Developer
-  Intern, Aug 2022 - Mar 2024 is on the resume; include once confirmed.
+  Intern, Aug 2022 - Mar 2024 is included (confirmed by owner).
 - No "10+ applications" claim (unsupported).
 - Only Hemo QR is named for India G20 MedTech Expo 2023.
 - Oil Edge is an MVP bidding and distribution platform; do not imply a launch.
-- Client Portal: no client names, screenshots or internal details.
+- Client Portal: no client names, screenshots or internal details. Describe the kind of
+  work and approximate figures (owner decision).
 - No phone number, age or home address on the site.
 
 ## Verification
@@ -85,17 +85,16 @@ Phase 1 adds a GitHub Actions workflow running `flutter analyze`, `flutter test`
 `flutter build web`. A phase is complete only when it passes.
 
 ## Known issues
-- Claude cannot push to this repo yet (Claude GitHub App access needed).
+- `features/preview/` is temporary; Phase 2 deletes it.
+- `url_launcher` and `flutter_svg` are not added yet; add them in Phase 2.
+- `cupertino_icons` is unused but still listed.
 
 ## Open questions
-1. Include the Pisyst internship? Without it, "4+ years" is not supported by the timeline.
-2. Are "Gluco QR" (old site) and "Hemo QR" (resume) the same product?
-3. Oil Edge: are order/delivery tracking and price visibility built, or only planned?
-4. Is there a link for the open-source theming contribution?
-5. Is publishing Client Portal metrics and stack allowed by the employer?
-6. Final URL: keep `mrbooring.github.io` (recommended) or `mrbooring.github.io/portfolio/`?
+1. Are "Gluco QR" (old site) and "Hemo QR" (resume) the same product?
+2. Oil Edge: are order/delivery tracking and price visibility built, or only planned?
+3. Is there a link for the open-source theming contribution?
 
 ## Next steps
-1. Answer the open questions (1 and 6 matter most).
-2. Grant push access.
-3. Phase 1: add CI, theme system, responsive utilities, common widgets, app shell.
+1. Confirm the CI run on `phase-1-foundation` is green.
+2. Phase 2 (after approval): responsive navigation, hero, load animations, background,
+   CTAs and social links.

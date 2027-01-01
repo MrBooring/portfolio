@@ -1,12 +1,12 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Siddhant Vedpathak | Software Engineer",
+    "short_name": "Siddhant",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0B0D10",
+    "theme_color": "#0B0D10",
+    "description": "Siddhant Vedpathak, software engineer building cross-platform apps with Flutter.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
