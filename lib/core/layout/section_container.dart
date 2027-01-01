@@ -14,11 +14,7 @@ class SectionContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: context.responsive(
-          mobile: AppSpacing.lg,
-          tablet: AppSpacing.xxl,
-          desktop: AppSpacing.xxxl,
-        ),
+        horizontal: context.pageGutter,
         vertical: context.responsive(
           mobile: AppSpacing.sectionMobile,
           tablet: AppSpacing.sectionTablet,

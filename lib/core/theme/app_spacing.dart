@@ -17,6 +17,8 @@ abstract final class AppSpacing {
   static const double radiusMd = 14;
   static const double radiusLg = 22;
 
+  static const double navHeight = 72;
+
   /// Minimum touch target.
   static const double touchTarget = 48;
 }

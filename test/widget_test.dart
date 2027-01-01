@@ -4,6 +4,24 @@ import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
 import 'package:portfolio/data/portfolio_content.dart';
 
+void setWidth(WidgetTester tester, double width) {
+  tester.view.physicalSize = Size(width, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// With animations off the page can settle.
+void reduceMotion(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
+double scrollOffset(WidgetTester tester) => tester
+    .widget<SingleChildScrollView>(find.byType(SingleChildScrollView).first)
+    .controller!
+    .offset;
+
 void main() {
   test('breakpoints map widths to screen sizes', () {
     expect(ScreenSize.fromWidth(599), ScreenSize.mobile);
@@ -12,18 +30,48 @@ void main() {
     expect(ScreenSize.fromWidth(1024), ScreenSize.desktop);
   });
 
-  for (final width in [320.0, 768.0, 1440.0]) {
-    testWidgets('app lays out without errors at ${width.toInt()}px',
+  for (final width in [320.0, 768.0, 1024.0, 1440.0]) {
+    testWidgets('hero animates without errors at ${width.toInt()}px',
         (tester) async {
-      tester.view.physicalSize = Size(width, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+      setWidth(tester, width);
 
       await tester.pumpWidget(const PortfolioApp());
-      await tester.pumpAndSettle();
+      // The looping animations never settle, so step through time instead.
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
 
       expect(find.text(PortfolioContent.name), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('desktop navigation scrolls to a section', (tester) async {
+    setWidth(tester, 1440);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Experience').first);
+    await tester.pumpAndSettle();
+
+    expect(scrollOffset(tester), greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('mobile menu opens, navigates and closes', (tester) async {
+    setWidth(tester, 360);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Skills'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListTile), findsNothing);
+    expect(scrollOffset(tester), greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
 }

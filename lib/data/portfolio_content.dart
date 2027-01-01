@@ -9,6 +9,11 @@ abstract final class PortfolioContent {
       'Software engineer with 4+ years of experience building production-grade '
       'cross-platform applications, scalable architectures, and responsive '
       'digital experiences.';
+  static const String email = 'sid.ved@outlook.com';
+  static const String linkedInUrl =
+      'https://www.linkedin.com/in/siddhant-vedpathak';
+  static const String gitHubUrl = 'https://github.com/MrBooring';
+
   static const List<String> coreStack = [
     'Flutter',
     'Dart',
