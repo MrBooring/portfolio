@@ -6,7 +6,9 @@ import '../core/motion/reduced_motion.dart';
 import '../core/theme/app_motion.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/widgets/section_header.dart';
+import '../features/about/about_section.dart';
 import '../features/background/ambient_background.dart';
+import '../features/experience/experience_section.dart';
 import '../features/hero/hero_section.dart';
 import '../features/navigation/nav_bar.dart';
 import '../features/navigation/portfolio_section.dart';
@@ -115,8 +117,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
                         visible: _heroVisible,
                         onViewProjects: () => _goTo(PortfolioSection.projects),
                       ),
-                      _upcoming(PortfolioSection.about, 'About me'),
-                      _upcoming(PortfolioSection.experience, 'Experience'),
+                      AboutSection(key: _keys[PortfolioSection.about]),
+                      ExperienceSection(
+                        key: _keys[PortfolioSection.experience],
+                      ),
                       _upcoming(PortfolioSection.projects, 'Featured projects'),
                       _upcoming(PortfolioSection.skills, 'Technical skills'),
                       _upcoming(PortfolioSection.contact, 'Contact'),

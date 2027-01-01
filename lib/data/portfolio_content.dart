@@ -1,3 +1,5 @@
+import 'models/experience.dart';
+
 /// All site copy. Widgets read from here so text changes never touch UI code.
 abstract final class PortfolioContent {
   static const String name = 'Siddhant Vedpathak';
@@ -20,5 +22,79 @@ abstract final class PortfolioContent {
     'Riverpod',
     'MVVM',
     'REST APIs',
+  ];
+
+  static const String aboutTitle = 'Engineering that holds up in production';
+  static const String aboutIntro =
+      'I am a software engineer specializing in Flutter and cross-platform '
+      'application development.';
+  static const String aboutBody =
+      'I enjoy building scalable applications, creating reusable UI components, '
+      'optimizing application performance, and solving engineering challenges.';
+  static const List<String> domains = [
+    'Fintech',
+    'Healthcare',
+    'Wealth management',
+    'Business applications',
+  ];
+  static const String backendNote =
+      'Foundational knowledge of Java and Spring Boot, with an interest in '
+      'backend engineering.';
+
+  /// Newest first.
+  static const List<Experience> experience = [
+    Experience(
+      company: 'Mphasis Limited',
+      role: 'Software Engineer',
+      period: 'Jan 2026 – Present',
+      project: 'Client Portal',
+      points: [
+        'Developing features for a wealth management platform that allows '
+            'investors to manage accounts, access statements, and configure '
+            'preferences.',
+        'Implementing feature-based MVVM architecture.',
+        'Improved web interaction performance, reducing INP from approximately '
+            '1100ms to 120ms (89% improvement).',
+        'Contributing to application security, authentication, environment '
+            'configuration, and CI/CD improvements.',
+      ],
+      stack: ['Flutter', 'Riverpod', 'Dio', 'GoRouter'],
+    ),
+    Experience(
+      company: 'Kranti Dynamics',
+      role: 'Flutter Developer',
+      period: 'Jun 2025 – Jan 2026',
+      project: 'PayTrakz',
+      points: [
+        'Contributed to a business finance and project-tracking application.',
+        'Developed features supporting payment management, order tracking, and '
+            'team collaboration.',
+        'Integrated Razorpay payment gateway functionality.',
+      ],
+      stack: ['Flutter', 'Razorpay'],
+    ),
+    Experience(
+      company: 'Kranti Dynamics',
+      role: 'Junior Flutter Developer Intern',
+      period: 'Apr 2024 – May 2025',
+      points: [
+        'Refactored three legacy modules into modern Flutter components.',
+        'Reduced application size by 12%.',
+        'Improved maintainability.',
+        'Developed and debugged prototypes.',
+        'Collaborated with design and backend teams.',
+      ],
+      stack: ['Flutter'],
+    ),
+    Experience(
+      company: 'Pisyst India Pvt. Ltd',
+      role: 'Full Stack Developer Intern',
+      period: 'Aug 2022 – Mar 2024',
+      points: [
+        'Spearheaded creation of modular templates for future projects, '
+            'reducing development time by 15% and ensuring code reusability.',
+        'Accelerated front-end development cycles by 50%.',
+      ],
+    ),
   ];
 }

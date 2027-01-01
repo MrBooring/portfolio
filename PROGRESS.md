@@ -8,7 +8,7 @@ Title: Software Engineer | Flutter & Mobile/Web Engineering.
 - [x] Phase 0: repository inspection and plan
 - [x] Phase 1: foundation and design system (CI green; not yet checked visually)
 - [x] Phase 2: hero and navigation (on `phase-2-hero`)
-- [ ] Phase 3: about and experience
+- [x] Phase 3: about and experience (on `phase-3-about-experience`)
 - [ ] Phase 4: projects and skills
 - [ ] Phase 5: achievements, education, contact, footer
 - [ ] Phase 6: motion polish, responsiveness, accessibility, deployment readiness
@@ -86,12 +86,13 @@ A GitHub Actions workflow runs `flutter analyze`, `flutter test` and
 CI build artifacts cannot be downloaded from the session either.
 
 ## Known issues
-- About, Experience, Projects, Skills and Contact show headings only until Phases 3-5.
+- Projects, Skills and Contact show headings only until Phases 4-5.
 - `pubspec.lock` does not yet list `url_launcher`: run `flutter pub get` locally and
   commit the lock file.
 - `flutter_svg` was not added; social links are text with an arrow.
 - `cupertino_icons` is unused but still listed.
-- Owner reviewed Phase 1 visually and accepted it. Phase 2 needs the same check.
+- Owner approved the look through Phase 2. Phase 3 needs the same check.
+- Subtle parallax is not built yet (Phase 6).
 
 ## Open questions
 1. Are "Gluco QR" (old site) and "Hemo QR" (resume) the same product?
@@ -99,6 +100,6 @@ CI build artifacts cannot be downloaded from the session either.
 3. Is there a link for the open-source theming contribution?
 
 ## Next steps
-1. Owner: run `flutter run -d chrome` on `phase-2-hero` and check it visually.
-2. Phase 3 (after approval): About section, experience timeline (including Pisyst),
-   `core/motion/reveal_on_scroll.dart`.
+1. Owner: check `phase-3-about-experience` in the browser.
+2. Phase 4 (after approval): project model and cards with hover effects, skills section.
+   Needs answers to open questions 1 and 2.

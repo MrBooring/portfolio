@@ -93,4 +93,36 @@ void main() {
     expect(find.widgetWithText(ListTile, 'Skills'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('experience lists every role', (tester) async {
+    setWidth(tester, 360);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    for (final item in PortfolioContent.experience) {
+      expect(find.text(item.period), findsOneWidget);
+    }
+  });
+
+  testWidgets('sections reveal when scrolled into view', (tester) async {
+    setWidth(tester, 1440);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(seconds: 2));
+
+    final last = find.text(PortfolioContent.experience.last.company);
+    double opacity() => tester
+        .widget<Opacity>(
+          find.ancestor(of: last, matching: find.byType(Opacity)).first,
+        )
+        .opacity;
+    expect(opacity(), 0);
+
+    await tester.ensureVisible(last);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+
+    expect(opacity(), 1);
+    expect(tester.takeException(), isNull);
+  });
 }
