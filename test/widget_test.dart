@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
 import 'package:portfolio/data/portfolio_content.dart';
+import 'package:portfolio/data/project_content.dart';
+import 'package:portfolio/data/skill_content.dart';
 import 'package:portfolio/features/navigation/nav_bar.dart';
 
 void setWidth(WidgetTester tester, double width) {
@@ -123,6 +125,24 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
 
     expect(opacity(), 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('projects and skills are listed', (tester) async {
+    setWidth(tester, 320);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    for (final project in [
+      ...ProjectContent.featured,
+      ...ProjectContent.more,
+    ]) {
+      expect(find.text(project.name), findsOneWidget);
+    }
+    for (final category in SkillContent.categories) {
+      expect(find.text(category.name), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
   });
 }

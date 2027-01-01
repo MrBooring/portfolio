@@ -9,7 +9,7 @@ Title: Software Engineer | Flutter & Mobile/Web Engineering.
 - [x] Phase 1: foundation and design system (CI green; not yet checked visually)
 - [x] Phase 2: hero and navigation (on `phase-2-hero`)
 - [x] Phase 3: about and experience (on `phase-3-about-experience`)
-- [ ] Phase 4: projects and skills
+- [x] Phase 4: projects and skills (on `phase-4-projects-skills`)
 - [ ] Phase 5: achievements, education, contact, footer
 - [ ] Phase 6: motion polish, responsiveness, accessibility, deployment readiness
 
@@ -86,20 +86,20 @@ A GitHub Actions workflow runs `flutter analyze`, `flutter test` and
 CI build artifacts cannot be downloaded from the session either.
 
 ## Known issues
-- Projects, Skills and Contact show headings only until Phases 4-5.
+- Contact shows a heading only until Phase 5.
 - `pubspec.lock` does not yet list `url_launcher`: run `flutter pub get` locally and
   commit the lock file.
-- `flutter_svg` was not added; social links are text with an arrow.
-- `cupertino_icons` is unused but still listed.
-- Owner approved the look through Phase 2. Phase 3 needs the same check.
+- Hemo QR, PayTrakz and Client Portal use drawn artwork, not screenshots. To add screens,
+  put them in `assets/images/projects/` and list them in `lib/data/project_content.dart`.
+- The Oil Edge profile screen is not used (placeholder photo of a real person); one line
+  is blanked on the bid screen.
+- Owner to confirm their role on PrePapQR and Oil Edge feature wording.
 - Subtle parallax is not built yet (Phase 6).
 
-## Open questions
-1. Are "Gluco QR" (old site) and "Hemo QR" (resume) the same product?
-2. Oil Edge: are order/delivery tracking and price visibility built, or only planned?
-3. Is there a link for the open-source theming contribution?
+## Phase 5 inputs
+- Open-source contribution: https://github.com/AOSSIE-Org/Resonate/pull/297 (merged,
+  theming fixes for light and dark mode).
 
 ## Next steps
-1. Owner: check `phase-3-about-experience` in the browser.
-2. Phase 4 (after approval): project model and cards with hover effects, skills section.
-   Needs answers to open questions 1 and 2.
+1. Owner: check `phase-4-projects-skills` in the browser.
+2. Phase 5 (after approval): achievements, education, contact with copy email, footer.

@@ -12,6 +12,8 @@ import '../features/experience/experience_section.dart';
 import '../features/hero/hero_section.dart';
 import '../features/navigation/nav_bar.dart';
 import '../features/navigation/portfolio_section.dart';
+import '../features/projects/projects_section.dart';
+import '../features/skills/skills_section.dart';
 
 /// The single scrolling page. Sections are added here phase by phase.
 class PortfolioPage extends StatefulWidget {
@@ -121,8 +123,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       ExperienceSection(
                         key: _keys[PortfolioSection.experience],
                       ),
-                      _upcoming(PortfolioSection.projects, 'Featured projects'),
-                      _upcoming(PortfolioSection.skills, 'Technical skills'),
+                      ProjectsSection(key: _keys[PortfolioSection.projects]),
+                      SkillsSection(key: _keys[PortfolioSection.skills]),
                       _upcoming(PortfolioSection.contact, 'Contact'),
                     ],
                   ),
