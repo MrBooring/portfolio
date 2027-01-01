@@ -207,6 +207,7 @@ class _NavLinkState extends State<_NavLink> {
           child: IntrinsicWidth(
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
                   widget.label,
@@ -217,10 +218,18 @@ class _NavLinkState extends State<_NavLink> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xxs),
-                AnimatedFractionallySizedBox(
+                // Scaled at paint time so it never affects the link's layout.
+                TweenAnimationBuilder<double>(
+                  tween: Tween(
+                    end: widget.active ? 1.0 : (_hovered ? 0.4 : 0.0),
+                  ),
                   duration: context.motion(AppMotion.medium),
                   curve: AppMotion.standard,
-                  widthFactor: widget.active ? 1 : (_hovered ? 0.4 : 0),
+                  builder: (context, scale, child) => Transform.scale(
+                    scaleX: scale,
+                    alignment: Alignment.centerLeft,
+                    child: child,
+                  ),
                   child: Container(height: 2, color: theme.colorScheme.primary),
                 ),
               ],
