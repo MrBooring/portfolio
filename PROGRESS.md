@@ -100,6 +100,21 @@ CI build artifacts cannot be downloaded from the session either.
 - Open-source contribution: https://github.com/AOSSIE-Org/Resonate/pull/297 (merged,
   theming fixes for light and dark mode).
 
-## Next steps
-1. Owner: check `phase-4-projects-skills` in the browser.
-2. Phase 5 (after approval): achievements, education, contact with copy email, footer.
+## Next steps (approved by owner, not built yet)
+Start from `phase-4-projects-skills` on a new branch. Build before Phase 5.
+
+1. Experience as a one-screen signal pipeline: four nodes (oldest to newest) on a curved
+   wire, moving pulses, rotating ring on the selected node, auto-advance, click to select.
+   Selected role's full details appear below. Replaces the long timeline.
+2. Projects as a particle-morph showcase: about 2,000 particles (about 1,000 on phones)
+   form a symbol per project (Hemo QR pulse line, PayTrakz bars, Oil Edge oil drop,
+   Client Portal shield), rotate gently and scatter from the pointer. Project tabs,
+   auto-advance, details and screenshots beside it; Oil Edge screens emerge from the
+   particles. Use `CustomPainter` with `drawRawPoints`; test on a real phone.
+   Smaller projects ("More work") stay reachable in a compact strip or grid.
+3. Both: animate only while on screen, respect reduced motion, simpler on phones,
+   no scrolling inside boxes.
+
+Later, same motion style (suggested, not yet approved): About as instrument dials,
+Skills as a rotating constellation, Achievements 1100ms vs 120ms replay, Contact signal
+pulse into the email address. Then Phase 5 and Phase 6.
