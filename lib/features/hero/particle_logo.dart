@@ -79,7 +79,7 @@ class _Cloud {
   static const double height = 100;
 
   /// Half the thickness of a letter stroke.
-  static const double _weight = 7;
+  static const double _weight = 6;
 
   final List<Offset> to;
   final List<Offset> from = [];
@@ -100,7 +100,7 @@ class _Cloud {
     final points = <Offset>[];
     for (final path in [s, v]) {
       for (final metric in path.computeMetrics()) {
-        for (var d = 0.0; d < metric.length; d += 0.5) {
+        for (var d = 0.0; d < metric.length; d += 0.3) {
           final tangent = metric.getTangentForOffset(d)!;
           final across = Offset(-tangent.vector.dy, tangent.vector.dx);
           points.add(
@@ -116,11 +116,11 @@ class _Cloud {
   factory _Cloud.dot() {
     final random = math.Random(9);
     return _Cloud._([
-      for (var i = 0; i < 130; i++)
+      for (var i = 0; i < 220; i++)
         const Offset(188, 86) +
             Offset.fromDirection(
               random.nextDouble() * math.pi * 2,
-              math.sqrt(random.nextDouble()) * 11,
+              math.sqrt(random.nextDouble()) * 10,
             ),
     ], 13);
   }
@@ -151,7 +151,7 @@ class _LogoPainter extends CustomPainter {
         Paint()
           // Faint while flying, solid once home.
           ..color = color.withValues(alpha: 0.25 + 0.75 * gather.value)
-          ..strokeWidth = 2.2 * scale
+          ..strokeWidth = 2 * scale
           ..strokeCap = StrokeCap.round,
       );
     }
