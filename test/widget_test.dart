@@ -25,6 +25,10 @@ double scrollOffset(WidgetTester tester) => tester
     .controller!
     .offset;
 
+/// Centres a target so the fixed navigation bar cannot cover it.
+Future<void> reveal(WidgetTester tester, Finder finder) =>
+    Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+
 void main() {
   test('breakpoints map widths to screen sizes', () {
     expect(ScreenSize.fromWidth(599), ScreenSize.mobile);
@@ -105,7 +109,7 @@ void main() {
     final roles = PortfolioContent.experience.reversed.toList();
     for (var i = 0; i < roles.length; i++) {
       final node = find.byKey(ValueKey('role-node-$i'));
-      await tester.ensureVisible(node);
+      await reveal(tester, node);
       await tester.tap(node);
       await tester.pumpAndSettle();
       expect(find.text(roles[i].period), findsOneWidget);
@@ -122,12 +126,16 @@ void main() {
 
       for (var i = 0; i < ProjectContent.featured.length; i++) {
         final tab = find.byKey(ValueKey('project-tab-$i'));
-        await tester.ensureVisible(tab);
+        await reveal(tester, tab);
         await tester.pump(const Duration(seconds: 1));
         await tester.tap(tab);
         for (var f = 0; f < 10; f++) {
           await tester.pump(const Duration(milliseconds: 300));
         }
+        expect(
+          find.text(ProjectContent.featured[i].summary),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
       }
     });
