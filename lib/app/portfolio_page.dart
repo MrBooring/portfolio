@@ -15,7 +15,6 @@ import '../features/footer/site_footer.dart';
 import '../features/hero/hero_section.dart';
 import '../features/navigation/nav_bar.dart';
 import '../features/navigation/portfolio_section.dart';
-import '../features/playground/code_preview_section.dart';
 import '../features/projects/projects_section.dart';
 import '../features/skills/skills_section.dart';
 
@@ -140,7 +139,6 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       ),
                       ProjectsSection(key: _keys[PortfolioSection.projects]),
                       const EducationSection(),
-                      const CodePreviewSection(),
                       ContactSection(key: _keys[PortfolioSection.contact]),
                       SiteFooter(
                         onBackToTop: () => _goTo(PortfolioSection.home),

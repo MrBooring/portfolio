@@ -132,7 +132,7 @@ CI build artifacts cannot be downloaded from the session either.
 
 - Hero: "SV." forms once from particles (`particle_logo.dart`); owner is trying it, easy to remove.
 
-- Trials: hero figure is now `device_visual.dart` (`architecture_visual.dart` kept to switch back); "From code to screen" section sits before Contact. Owner to decide whether to keep them.
+- Hero figure is `device_visual.dart` (owner approved); `architecture_visual.dart` is unused, kept to switch back. The "From code to screen" trial was removed.
 
 ## Remaining
 
