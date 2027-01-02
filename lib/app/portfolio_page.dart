@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/motion/reduced_motion.dart';
+import '../core/scroll/smooth_scroll_controller.dart';
 import '../core/theme/app_motion.dart';
 import '../core/theme/app_spacing.dart';
 import '../features/about/about_section.dart';
@@ -26,7 +27,7 @@ class PortfolioPage extends StatefulWidget {
 }
 
 class _PortfolioPageState extends State<PortfolioPage> {
-  final _scroll = ScrollController();
+  final _scroll = SmoothScrollController();
   final _keys = {
     for (final section in PortfolioSection.values) section: GlobalKey(),
   };
@@ -39,6 +40,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scroll.smooth = !context.reduceMotion;
   }
 
   @override
@@ -117,6 +124,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   primary: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
+                    // Separate layers, so scrolling reuses painted ones.
                     children: [
                       HeroSection(
                         key: _keys[PortfolioSection.home],
@@ -135,7 +143,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       SiteFooter(
                         onBackToTop: () => _goTo(PortfolioSection.home),
                       ),
-                    ],
+                    ].map((s) => RepaintBoundary(child: s)).toList(),
                   ),
                 ),
               ),

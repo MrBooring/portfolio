@@ -106,6 +106,15 @@ class _HeroSectionState extends State<HeroSection>
                 variant: AppButtonVariant.secondary,
                 onPressed: () => LinkOpener.email(context),
               ),
+              AppButton(
+                label: 'Résumé',
+                icon: Icons.download,
+                variant: AppButtonVariant.secondary,
+                onPressed: () => LinkOpener.open(
+                  context,
+                  Uri.base.resolve(PortfolioContent.resumeFile),
+                ),
+              ),
             ],
           ),
         ),

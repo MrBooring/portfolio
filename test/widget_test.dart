@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -255,6 +256,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(scrollOffset(tester), greaterThan(0));
+  });
+
+  testWidgets('wheel notches ease and add up', (tester) async {
+    setWidth(tester, 1440);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(seconds: 2));
+
+    final mouse = TestPointer(1, PointerDeviceKind.mouse)
+      ..hover(const Offset(700, 450));
+    await tester.sendEventToBinding(mouse.scroll(const Offset(0, 100)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(scrollOffset(tester), inExclusiveRange(0, 100));
+
+    await tester.sendEventToBinding(mouse.scroll(const Offset(0, 100)));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(scrollOffset(tester), moreOrLessEquals(200, epsilon: 1));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('mobile menu closes on an outside tap', (tester) async {

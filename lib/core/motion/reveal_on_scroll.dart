@@ -1,8 +1,5 @@
-import 'dart:ui' as ui;
-
 import 'package:material_ui/material_ui.dart';
 
-import '../layout/responsive.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import 'reduced_motion.dart';
@@ -15,7 +12,7 @@ typedef RevealBuilder = Widget Function(
 
 /// Animates [child] in once, the first time it scrolls into view.
 ///
-/// The default transition fades, lifts and scales, with a blur on desktop.
+/// The default transition fades, lifts and scales.
 /// Pass [builder] to drive something else with the same progress.
 class RevealOnScroll extends StatefulWidget {
   const RevealOnScroll({
@@ -88,25 +85,15 @@ class _RevealOnScrollState extends State<RevealOnScroll>
   }
 
   Widget _transition(BuildContext context, double t, Widget child) {
-    Widget result = Transform.translate(
-      offset: Offset(0, AppSpacing.xl * (1 - t)),
-      child: Transform.scale(scale: 0.97 + 0.03 * t, child: child),
-    );
-    // Blur is costly, so desktop only.
-    if (context.screenSize == ScreenSize.desktop) {
-      final sigma = 8 * (1 - t);
-      result = ImageFiltered(
-        enabled: t < 1,
-        imageFilter: ui.ImageFilter.blur(
-          sigmaX: sigma,
-          sigmaY: sigma,
-          tileMode: TileMode.decal,
-        ),
-        child: result,
-      );
-    }
     // Keeps hidden content visible to screen readers.
-    return Opacity(opacity: t, alwaysIncludeSemantics: true, child: result);
+    return Opacity(
+      opacity: t,
+      alwaysIncludeSemantics: true,
+      child: Transform.translate(
+        offset: Offset(0, AppSpacing.xl * (1 - t)),
+        child: Transform.scale(scale: 0.97 + 0.03 * t, child: child),
+      ),
+    );
   }
 
   @override

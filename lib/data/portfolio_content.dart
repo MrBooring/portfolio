@@ -2,6 +2,9 @@ import 'models/experience.dart';
 
 /// All site copy. Widgets read from here so text changes never touch UI code.
 abstract final class PortfolioContent {
+  /// Served from the web folder. Has no phone number or address.
+  static const String resumeFile = 'Siddhant_Vedpathak_Resume.pdf';
+
   static const String name = 'Siddhant Vedpathak';
   static const String title =
       'Software Engineer | Flutter & Mobile/Web Engineering';

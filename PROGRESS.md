@@ -123,6 +123,13 @@ CI build artifacts cannot be downloaded from the session either.
 - Long link labels wrap; tests walk the whole page at five sizes, including larger text.
 - Browser reduced-motion preference is handled by the Flutter web engine.
 
+## After Phase 6
+
+- SV. logo icons, link preview image (`web/og-image.png`), loading screen.
+- Résumé button serving `web/Siddhant_Vedpathak_Resume.pdf` (phone and address removed).
+- Eased mouse wheel scrolling; blur reveal removed; each section on its own layer.
+- Preview tags assume the site is served from https://mrbooring.github.io/.
+
 ## Remaining
 
 1. Owner visual check on desktop and a real phone, including frame rate.
