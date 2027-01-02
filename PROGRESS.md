@@ -10,7 +10,7 @@ Title: Software Engineer | Flutter & Mobile/Web Engineering.
 - [x] Phase 2: hero and navigation (on `phase-2-hero`)
 - [x] Phase 3: about and experience (on `phase-3-about-experience`)
 - [x] Phase 4: projects and skills (on `phase-4-projects-skills`)
-- [ ] Phase 5: achievements, education, contact, footer
+- [x] Phase 5: achievements, education, contact, footer (on `phase-5-closing`)
 - [ ] Phase 6: motion polish, responsiveness, accessibility, deployment readiness
 
 Work one phase at a time. Never start the next one without approval.
@@ -86,7 +86,6 @@ A GitHub Actions workflow runs `flutter analyze`, `flutter test` and
 CI build artifacts cannot be downloaded from the session either.
 
 ## Known issues
-- Contact shows a heading only until Phase 5.
 - `pubspec.lock` does not yet list `url_launcher`: run `flutter pub get` locally and
   commit the lock file.
 - Hemo QR, PayTrakz and Client Portal use drawn artwork, not screenshots. To add screens,
@@ -110,7 +109,7 @@ CI build artifacts cannot be downloaded from the session either.
 - Not yet checked visually or on a real phone (particle performance).
 
 ## Next steps
-1. Owner: review `motion-showcase` in a desktop browser and on a phone.
-2. Suggested, awaiting approval: About as instrument dials, Skills as a rotating
-   constellation, Achievements 1100ms vs 120ms replay, Contact signal pulse.
-3. Phase 5 (achievements, education, contact, footer), then Phase 6.
+1. Owner: review `phase-5-closing` on desktop and a phone; correct the problem statements.
+2. Phase 6 (after approval): motion polish, responsiveness, accessibility and performance.
+   Deployment is the owner's, later.
+3. Not approved yet: About as instrument dials, Skills as a rotating constellation.

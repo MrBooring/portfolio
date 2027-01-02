@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
+import 'package:portfolio/data/closing_content.dart';
 import 'package:portfolio/data/portfolio_content.dart';
 import 'package:portfolio/data/project_content.dart';
 import 'package:portfolio/data/skill_content.dart';
@@ -199,6 +201,40 @@ void main() {
     for (final category in SkillContent.categories) {
       expect(find.text(category.name), findsOneWidget);
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('email copies and back to top works', (tester) async {
+    setWidth(tester, 360);
+    reduceMotion(tester);
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(ClosingContent.degree), findsOneWidget);
+    expect(find.text('44ms'), findsOneWidget);
+
+    await reveal(tester, find.text('Copy email'));
+    await tester.tap(find.text('Copy email'));
+    await tester.pump();
+    expect(copied, PortfolioContent.email);
+    expect(find.text('Copied'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Copy email'), findsOneWidget);
+
+    await reveal(tester, find.text('Back to top'));
+    await tester.tap(find.text('Back to top'));
+    await tester.pumpAndSettle();
+    expect(scrollOffset(tester), 0);
     expect(tester.takeException(), isNull);
   });
 }

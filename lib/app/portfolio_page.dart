@@ -1,14 +1,16 @@
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
-import '../core/layout/section_container.dart';
 import '../core/motion/reduced_motion.dart';
 import '../core/theme/app_motion.dart';
 import '../core/theme/app_spacing.dart';
-import '../core/widgets/section_header.dart';
 import '../features/about/about_section.dart';
+import '../features/achievements/achievements_section.dart';
 import '../features/background/ambient_background.dart';
+import '../features/contact/contact_section.dart';
+import '../features/education/education_section.dart';
 import '../features/experience/experience_section.dart';
+import '../features/footer/site_footer.dart';
 import '../features/hero/hero_section.dart';
 import '../features/navigation/nav_bar.dart';
 import '../features/navigation/portfolio_section.dart';
@@ -90,14 +92,6 @@ class _PortfolioPageState extends State<PortfolioPage> {
     }
   }
 
-  /// Heading shown until the section's content is built in a later phase.
-  Widget _upcoming(PortfolioSection section, String title) {
-    return SectionContainer(
-      key: _keys[section],
-      child: SectionHeader(eyebrow: section.label, title: title),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -125,7 +119,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       ),
                       ProjectsSection(key: _keys[PortfolioSection.projects]),
                       SkillsSection(key: _keys[PortfolioSection.skills]),
-                      _upcoming(PortfolioSection.contact, 'Contact'),
+                      const AchievementsSection(),
+                      const EducationSection(),
+                      ContactSection(key: _keys[PortfolioSection.contact]),
+                      SiteFooter(
+                        onBackToTop: () => _goTo(PortfolioSection.home),
+                      ),
                     ],
                   ),
                 ),
