@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/motion/reduced_motion.dart';
@@ -18,8 +19,8 @@ class PipelineWire extends StatefulWidget {
     required this.position,
   });
 
-  /// Where the light is along the wire, from 0 to 1.
-  final Animation<double> position;
+  /// Where the light is, in node units. See [ExperienceJourney].
+  final ValueListenable<double> position;
 
   /// Oldest first.
   final List<Experience> roles;
@@ -36,7 +37,6 @@ class PipelineWire extends StatefulWidget {
 class _PipelineWireState extends State<PipelineWire>
     with SingleTickerProviderStateMixin {
   static const double _height = 164;
-  static const double _inset = AppSpacing.lg;
 
   late final AnimationController _loop = AnimationController(
     vsync: this,
@@ -59,9 +59,14 @@ class _PipelineWireState extends State<PipelineWire>
     super.dispose();
   }
 
+  /// Room at both edges for the light to leave and re-enter.
+  static double _inset(double width) =>
+      math.min(AppSpacing.xxxl, width * 0.08);
+
   static Offset _node(int i, int count, double width) {
-    final step = (width - _inset * 2) / (count - 1);
-    return Offset(_inset + step * i, i.isEven ? 90 : 42);
+    final inset = _inset(width);
+    final step = (width - inset * 2) / (count - 1);
+    return Offset(inset + step * i, i.isEven ? 90 : 42);
   }
 
   @override
@@ -76,7 +81,7 @@ class _PipelineWireState extends State<PipelineWire>
           final points = [
             for (var i = 0; i < count; i++) _node(i, count, width),
           ];
-          final slot = math.min(140.0, (width - _inset * 2) / (count - 1));
+          final slot = math.min(140.0, (width - _inset(width) * 2) / (count - 1));
           return Stack(
             children: [
               Positioned.fill(
@@ -175,7 +180,7 @@ class _WirePainter extends CustomPainter {
     required this.colors,
   }) : super(repaint: Listenable.merge([loop, position]));
 
-  final Animation<double> position;
+  final ValueListenable<double> position;
 
   final Animation<double> loop;
   final List<Offset> points;
@@ -184,13 +189,18 @@ class _WirePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
+    // Lead-in and lead-out run to the edges.
+    final inset = points.first.dx;
+    final path = Path()
+      ..moveTo(0, points.first.dy)
+      ..lineTo(inset, points.first.dy);
     for (var i = 1; i < points.length; i++) {
       final a = points[i - 1];
       final b = points[i];
       final mid = (a.dx + b.dx) / 2;
       path.cubicTo(mid, a.dy, mid, b.dy, b.dx, b.dy);
     }
+    path.lineTo(size.width, points.last.dy);
     canvas.drawPath(
       path,
       Paint()
@@ -202,7 +212,14 @@ class _WirePainter extends CustomPainter {
     final metric = path.computeMetrics().first;
     final dot = Paint()..color = colors.primary;
     // The trail travelled so far stays lit.
-    final head = metric.length * position.value;
+    final last = points.length - 1;
+    final p = position.value;
+    final between = metric.length - inset * 2;
+    final head = p < 0
+        ? inset * (1 + p)
+        : p <= last
+            ? inset + between * p / last
+            : metric.length - inset + inset * (p - last);
     canvas.drawPath(
       metric.extractPath(0, head),
       Paint()

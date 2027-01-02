@@ -117,20 +117,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('journey plays through to the current role', (tester) async {
+  testWidgets('journey plays by itself and loops', (tester) async {
     setWidth(tester, 1440);
     await tester.pumpWidget(const PortfolioApp());
     await tester.pump(const Duration(seconds: 2));
     await reveal(tester, find.byKey(const ValueKey('role-node-0')));
 
-    final roles = PortfolioContent.experience.reversed.toList();
-    expect(find.text(roles.first.problem), findsOneWidget);
-    for (var i = 0; i < 100; i++) {
-      await tester.pump(const Duration(milliseconds: 500));
+    Future<void> run(int seconds) async {
+      for (var i = 0; i < seconds * 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
     }
 
-    expect(find.text('Replay'), findsOneWidget);
+    final roles = PortfolioContent.experience.reversed.toList();
+    expect(find.text(roles.first.problem), findsOneWidget);
+    await run(30);
     expect(find.text(roles.last.problem), findsOneWidget);
+    await run(8);
+    expect(find.text(roles.first.problem), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -101,7 +101,7 @@ CI build artifacts cannot be downloaded from the session either.
   theming fixes for light and dark mode).
 
 ## Motion redesign (done, on `motion-showcase`, CI green)
-- Experience: a light travels oldest to newest once (`features/experience/`), with a
+- Experience: a light tours oldest to newest in a loop, autoplaying (`features/experience/`), with a
   problem / solution / impact card and full points under "Details". Story text is in
   `data/portfolio_content.dart` and awaits the owner's corrections.
 - Projects: particle-morph showcase (`features/projects/particle_field.dart`,

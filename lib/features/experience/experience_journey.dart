@@ -8,8 +8,8 @@ import '../../data/models/experience.dart';
 import 'pipeline_wire.dart';
 import 'story_card.dart';
 
-/// A light travels from the first role to the latest, once. The card changes
-/// when it arrives; any manual choice hands control to the visitor.
+/// A light tours the roles in a loop, drifting while each card is read and
+/// speeding up into the next. Manual choices carry the tour on from there.
 class ExperienceJourney extends StatefulWidget {
   const ExperienceJourney({super.key, required this.roles});
 
@@ -22,17 +22,29 @@ class ExperienceJourney extends StatefulWidget {
 
 class _ExperienceJourneyState extends State<ExperienceJourney>
     with TickerProviderStateMixin {
-  late final AnimationController _position = AnimationController(
+  /// Share of a segment covered while the card is being read.
+  static const double _drift = 0.4;
+
+  /// One leg: the slow drift, then the dash to the next role.
+  late final AnimationController _leg = AnimationController(
+    vsync: this,
+    duration: AppMotion.rest + AppMotion.travel,
+  )
+    ..addListener(_move)
+    ..addStatusListener(_onLegEnd);
+
+  /// Carries the light to a role the visitor picked.
+  late final AnimationController _glide = AnimationController(
     vsync: this,
     duration: AppMotion.travel,
-  );
-  late final AnimationController _rest = AnimationController(
-    vsync: this,
-    duration: AppMotion.rest,
-  )..addStatusListener(_onRested);
+  )..addListener(_move);
+
+  /// In node units: 0 is the first role, -1 and [_last] + 1 are the edges.
+  final _position = ValueNotifier<double>(0);
 
   int _index = 0;
-  bool _playing = true;
+  double _glideFrom = 0;
+  bool _paused = false;
   bool _details = false;
   bool _started = false;
 
@@ -43,91 +55,95 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
     super.didChangeDependencies();
     if (context.reduceMotion) {
       // No tour: open on the current role.
-      _playing = false;
-      _rest.stop();
       if (!_started) _index = _last;
-      _position.value = _index / _last;
-    } else if (!_started) {
-      // Ticks only once the section is on screen.
-      _rest.forward();
+      _position.value = _index.toDouble();
     }
     _started = true;
+    _sync();
   }
 
-  void _onRested(AnimationStatus status) {
-    if (status != AnimationStatus.completed || !_playing) return;
-    if (_index == _last) {
-      setState(() => _playing = false);
+  /// Runs or holds the tour. Ticks only happen while it is on screen.
+  void _sync() {
+    if (context.reduceMotion || _paused || _details) {
+      _leg.stop();
+    } else if (!_glide.isAnimating && !_leg.isAnimating) {
+      _leg.forward();
+    }
+  }
+
+  void _move() {
+    if (_glide.isAnimating) {
+      final t = Curves.easeInOut.transform(_glide.value);
+      _position.value = _glideFrom + (_index - _glideFrom) * t;
       return;
     }
-    final next = _index + 1;
-    _position.animateTo(next / _last, curve: Curves.easeInOut).then((_) {
-      if (!mounted) return;
-      setState(() {
-        _index = next;
-        _details = false;
-      });
-      _rest.forward(from: 0);
+    const split = 7 / 8.6;
+    final atEnd = _index == _last;
+    final drift = atEnd ? 1.0 : _drift;
+    final t = _leg.value;
+    if (t < split) {
+      _position.value = _index + drift * (t / split);
+      return;
+    }
+    final dash = Curves.easeInOut.transform((t - split) / (1 - split));
+    // After the latest role the light re-enters from the left edge.
+    _position.value =
+        atEnd ? dash - 1 : _index + drift + (1 - drift) * dash;
+  }
+
+  void _onLegEnd(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    setState(() {
+      _index = (_index + 1) % widget.roles.length;
+      _details = false;
     });
+    _leg.forward(from: 0);
   }
 
   void _select(int index) {
-    _rest.stop();
+    _leg
+      ..stop()
+      ..value = 0;
+    _glideFrom = _position.value.clamp(0, _last.toDouble());
     setState(() {
-      _playing = false;
       _index = index;
       _details = false;
     });
     if (context.reduceMotion) {
-      _position.value = index / _last;
+      _position.value = index.toDouble();
     } else {
-      _position.animateTo(index / _last, curve: Curves.easeInOut);
+      _glide.forward(from: 0).then((_) {
+        if (mounted) _sync();
+      });
     }
   }
-
-  bool get _finished => !_playing && _index == _last;
 
   void _togglePlay() {
-    if (_playing) {
-      _rest.stop();
-      _position.stop();
-      setState(() => _playing = false);
-      return;
-    }
-    if (_finished) {
-      // Replay from the first role.
-      _position.value = 0;
-      setState(() => _index = 0);
-    } else {
-      _position.value = _index / _last;
-      setState(() {});
-    }
-    _playing = true;
-    _rest.forward(from: 0);
+    setState(() {
+      _paused = !_paused;
+      if (!_paused) _details = false;
+    });
+    _sync();
   }
 
+  /// Open details hold the tour until they are closed.
   void _toggleDetails() {
-    // Reading the details pauses the tour.
-    _rest.stop();
-    _position.stop();
-    setState(() {
-      _playing = false;
-      _details = !_details;
-    });
+    setState(() => _details = !_details);
+    _sync();
   }
 
   @override
   void dispose() {
+    _leg.dispose();
+    _glide.dispose();
     _position.dispose();
-    _rest.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final playLabel =
-        _playing ? 'Pause' : (_finished ? 'Replay' : 'Play');
+    final playLabel = _paused || _details ? 'Play' : 'Pause';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
