@@ -51,6 +51,7 @@ class _NavBarState extends State<NavBar> {
                   AppSpacing.navHeight * 2,
             ),
             child: SingleChildScrollView(
+              primary: false,
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: Column(
                 children: [

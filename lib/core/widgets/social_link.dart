@@ -39,9 +39,11 @@ class _SocialLinkState extends State<SocialLink> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  widget.label,
-                  style: theme.textTheme.labelMedium?.copyWith(color: color),
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    style: theme.textTheme.labelMedium?.copyWith(color: color),
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.xxs),
                 AnimatedSlide(

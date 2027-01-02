@@ -221,6 +221,12 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = textScale;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final report = FlutterError.onError!;
+      FlutterError.onError = (details) {
+        debugPrint(details.toString());
+        report(details);
+      };
+      addTearDown(() => FlutterError.onError = report);
       await tester.pumpWidget(const PortfolioApp());
       await tester.pump(const Duration(seconds: 2));
 
@@ -235,6 +241,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         expect(tester.takeException(), isNull);
       }
+      FlutterError.onError = report;
     });
   }
 
