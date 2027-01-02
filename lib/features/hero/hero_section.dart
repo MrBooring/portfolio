@@ -9,7 +9,7 @@ import '../../core/utils/link_opener.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/social_link.dart';
 import '../../data/portfolio_content.dart';
-import 'architecture_visual.dart';
+import 'device_visual.dart';
 import 'particle_logo.dart';
 import 'reveal_text.dart';
 
@@ -145,7 +145,8 @@ class _HeroSectionState extends State<HeroSection>
       0.35,
       ValueListenableBuilder<bool>(
         valueListenable: widget.visible,
-        child: const ArchitectureVisual(),
+        // ArchitectureVisual is the earlier figure, kept to switch back.
+        child: const DeviceVisual(),
         builder: (context, visible, child) =>
             TickerMode(enabled: visible, child: child!),
       ),

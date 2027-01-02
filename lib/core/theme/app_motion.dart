@@ -14,6 +14,8 @@ abstract final class AppMotion {
   static const Duration marquee = Duration(seconds: 45);
   static const Duration wheel = Duration(milliseconds: 420);
   static const Duration gather = Duration(milliseconds: 2400);
+  static const Duration assemble = Duration(seconds: 7);
+  static const Duration typing = Duration(milliseconds: 4200);
   static const Duration dwell = Duration(seconds: 6);
   static const Duration emerge = Duration(milliseconds: 2600);
   static const Duration ambientLoop = Duration(seconds: 18);
