@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../core/config/app_config.dart';
 import 'content_repository.dart';
 import 'models/portfolio_data.dart';
 
@@ -27,8 +28,9 @@ class FirestoreContentRepository implements ContentRepository {
   @override
   Future<PortfolioData> load() async {
     final uri = Uri.https(
-      'firestore.googleapis.com',
-      '/v1/projects/$projectId/databases/(default)/documents/content/portfolio',
+      AppConfig.firestoreHost,
+      '/v1/projects/$projectId/databases/(default)/documents/'
+          '${AppConfig.contentDocument}',
       {'key': apiKey},
     );
     final response = await (client?.get(uri) ?? http.get(uri));

@@ -8,6 +8,7 @@ import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/active_when_visible.dart';
 import '../../core/motion/reveal_on_scroll.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/link_opener.dart';
 import '../../core/widgets/app_button.dart';
@@ -23,7 +24,6 @@ class ContactSection extends StatefulWidget {
 }
 
 class _ContactSectionState extends State<ContactSection> {
-  static const Duration _confirmFor = Duration(seconds: 2);
 
   Timer? _reset;
   bool _copied = false;
@@ -47,7 +47,7 @@ class _ContactSectionState extends State<ContactSection> {
     if (!mounted) return;
     setState(() => _copied = true);
     _reset?.cancel();
-    _reset = Timer(_confirmFor, () {
+    _reset = Timer(AppMotion.confirm, () {
       if (mounted) setState(() => _copied = false);
     });
   }

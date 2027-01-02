@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../core/config/app_config.dart';
 import 'models/portfolio_data.dart';
 
 /// Where the site's content comes from. Implement this to serve it from a
@@ -29,7 +30,7 @@ class FallbackContentRepository implements ContentRepository {
   const FallbackContentRepository(
     this.primary,
     this.fallback, {
-    this.timeout = const Duration(seconds: 3),
+    this.timeout = AppConfig.contentTimeout,
   });
 
   final ContentRepository primary;
