@@ -169,7 +169,7 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
     await tester.pump(const Duration(seconds: 2));
 
-    final last = find.text(SkillContent.categories.last.name);
+    final last = find.text(ClosingContent.degree);
     double opacity() => tester
         .widget<Opacity>(
           find.ancestor(of: last, matching: find.byType(Opacity)).first,
@@ -200,6 +200,9 @@ void main() {
     }
     for (final category in SkillContent.categories) {
       expect(find.text(category.name), findsOneWidget);
+      for (final skill in category.skills) {
+        expect(find.text(skill), findsAtLeastNWidgets(1));
+      }
     }
     expect(tester.takeException(), isNull);
   });

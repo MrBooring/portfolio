@@ -112,4 +112,5 @@ CI build artifacts cannot be downloaded from the session either.
 1. Owner: review `phase-5-closing` on desktop and a phone; correct the problem statements.
 2. Phase 6 (after approval): motion polish, responsiveness, accessibility and performance.
    Deployment is the owner's, later.
-3. Not approved yet: About as instrument dials, Skills as a rotating constellation.
+3. Skills are now three drifting rows (owner found the card grid too big).
+4. Not approved yet: About as instrument dials.
