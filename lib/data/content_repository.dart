@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'models/portfolio_data.dart';
@@ -20,5 +21,29 @@ class AssetContentRepository implements ContentRepository {
   Future<PortfolioData> load() async {
     final source = await rootBundle.loadString(path);
     return PortfolioData.fromJson(jsonDecode(source) as Json);
+  }
+}
+
+/// Tries [primary], and uses [fallback] if it fails or is too slow.
+class FallbackContentRepository implements ContentRepository {
+  const FallbackContentRepository(
+    this.primary,
+    this.fallback, {
+    this.timeout = const Duration(seconds: 3),
+  });
+
+  final ContentRepository primary;
+  final ContentRepository fallback;
+  final Duration timeout;
+
+  @override
+  Future<PortfolioData> load() async {
+    try {
+      return await primary.load().timeout(timeout);
+    } catch (error) {
+      // Includes badly formed content, which must not blank the site.
+      debugPrint('Using bundled content: $error');
+      return fallback.load();
+    }
   }
 }

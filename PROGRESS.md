@@ -137,7 +137,8 @@ CI build artifacts cannot be downloaded from the session either.
 ## Content as JSON
 
 - All copy is in `assets/content/portfolio.json`; `ContentRepository` loads it before the first frame.
-- Next for API integration: add an Appwrite or Firebase `ContentRepository`, with a timeout that falls back to the bundled file, and use it in `lib/main.dart`.
+- Firestore (project `portfolio-163c9`) is read over REST from `content/portfolio`, string field `json`, with a 3s fallback to the bundled file. Rules are in `firestore.rules`. Owner still to add the document and publish the rules.
+- Hosting stays on GitHub Pages.
 
 ## Remaining
 

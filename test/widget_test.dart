@@ -4,10 +4,13 @@ import 'dart:io';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
 import 'package:portfolio/data/content_repository.dart';
+import 'package:portfolio/data/firestore_content_repository.dart';
 import 'package:portfolio/data/models/portfolio_data.dart';
 import 'package:portfolio/features/navigation/nav_bar.dart';
 
@@ -36,6 +39,39 @@ Future<void> reveal(WidgetTester tester, Finder finder) =>
     Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
 
 void main() {
+  FirestoreContentRepository firestore(http.Response response) =>
+      FirestoreContentRepository(
+        projectId: 'test',
+        apiKey: 'key',
+        client: MockClient((_) async => response),
+      );
+
+  test('content loads from a Firestore document', () async {
+    final source = File(AssetContentRepository.path).readAsStringSync();
+    final body = jsonEncode({
+      'fields': {
+        'json': {'stringValue': source},
+      },
+    });
+
+    final loaded = await firestore(
+      http.Response.bytes(utf8.encode(body), 200),
+    ).load();
+
+    expect(loaded.profile.name, content.profile.name);
+    expect(loaded.contactTitle, content.contactTitle);
+  });
+
+  test('a failed request falls back to the bundled content', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final loaded = await FallbackContentRepository(
+      firestore(http.Response('denied', 403)),
+      const AssetContentRepository(),
+    ).load();
+
+    expect(loaded.profile.name, content.profile.name);
+  });
+
   test('the bundled content loads', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final loaded = await const AssetContentRepository().load();
