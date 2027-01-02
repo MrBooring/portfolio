@@ -201,7 +201,6 @@ class _WirePainter extends CustomPainter {
 
     final metric = path.computeMetrics().first;
     final dot = Paint()..color = colors.primary;
-    final halo = Paint()..color = colors.primary.withValues(alpha: 0.18);
     // The trail travelled so far stays lit.
     final head = metric.length * position.value;
     canvas.drawPath(
