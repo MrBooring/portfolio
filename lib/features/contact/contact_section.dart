@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/active_when_visible.dart';
@@ -12,8 +13,6 @@ import '../../core/utils/link_opener.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/glow_card.dart';
 import '../../core/widgets/social_link.dart';
-import '../../data/closing_content.dart';
-import '../../data/portfolio_content.dart';
 import 'signal_line.dart';
 
 class ContactSection extends StatefulWidget {
@@ -33,13 +32,13 @@ class _ContactSectionState extends State<ContactSection> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await Clipboard.setData(
-        const ClipboardData(text: PortfolioContent.email),
+        ClipboardData(text: context.content.profile.email),
       );
     } catch (error) {
       debugPrint('Copy failed: $error');
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not copy. Email: ${PortfolioContent.email}'),
+        SnackBar(
+          content: Text('Could not copy. Email: ${context.content.profile.email}'),
         ),
       );
       return;
@@ -72,7 +71,7 @@ class _ContactSectionState extends State<ContactSection> {
               Semantics(
                 header: true,
                 child: Text(
-                  ClosingContent.contactTitle,
+                  context.content.contactTitle,
                   textAlign: TextAlign.center,
                   style: context.responsive(
                     mobile: theme.textTheme.headlineMedium,
@@ -84,7 +83,7 @@ class _ContactSectionState extends State<ContactSection> {
               const ActiveWhenVisible(child: SignalLine()),
               const SizedBox(height: AppSpacing.md),
               Text(
-                PortfolioContent.email,
+                context.content.profile.email,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge,
               ),
@@ -108,14 +107,14 @@ class _ContactSectionState extends State<ContactSection> {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              const Wrap(
+              Wrap(
                 spacing: AppSpacing.md,
                 children: [
                   SocialLink(
                     label: 'LinkedIn',
-                    url: PortfolioContent.linkedInUrl,
+                    url: context.content.profile.linkedInUrl,
                   ),
-                  SocialLink(label: 'GitHub', url: PortfolioContent.gitHubUrl),
+                  SocialLink(label: 'GitHub', url: context.content.profile.gitHubUrl),
                 ],
               ),
             ],

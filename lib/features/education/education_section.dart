@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../data/closing_content.dart';
 
 class EducationSection extends StatelessWidget {
   const EducationSection({super.key});
@@ -40,17 +40,17 @@ class EducationSection extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      ClosingContent.degree,
+                      context.content.education.degree,
                       style: theme.textTheme.titleLarge,
                     ),
                     Text(
-                      ClosingContent.college,
+                      context.content.education.college,
                       style: theme.textTheme.bodyMedium,
                     ),
                   ],
                 ),
                 Text(
-                  ClosingContent.studyYears,
+                  context.content.education.studyYears,
                   style: theme.textTheme.labelMedium,
                 ),
               ],

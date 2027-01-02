@@ -13,6 +13,20 @@ class Experience {
     this.stack = const [],
   });
 
+  factory Experience.fromJson(Map<String, dynamic> json) => Experience(
+        company: json['company'] as String,
+        shortName: json['shortName'] as String,
+        years: json['years'] as String,
+        role: json['role'] as String,
+        period: json['period'] as String,
+        headline: json['headline'] as String,
+        headlineCaption: json['headlineCaption'] as String,
+        problem: json['problem'] as String,
+        story: json['story'] as String,
+        project: json['project'] as String?,
+        stack: List<String>.from(json['stack'] as List? ?? const []),
+      );
+
   final String company;
 
   /// Node labels on the pipeline.

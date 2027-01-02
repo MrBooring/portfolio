@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/equal_height_grid.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
@@ -10,7 +11,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/glow_card.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/social_link.dart';
-import '../../data/closing_content.dart';
 import 'speed_race.dart';
 
 class AchievementsSection extends StatelessWidget {
@@ -18,25 +18,16 @@ class AchievementsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cards = [
-      _MetricCard(
-        from: 583,
-        to: 44,
-        suffix: 'ms',
-        caption: ClosingContent.latencyCaption,
-      ),
-      _MetricCard(
-        from: 0,
-        to: 12,
-        suffix: '%',
-        caption: ClosingContent.sizeCaption,
-      ),
-      _MetricCard(text: 'G20', caption: ClosingContent.expoCaption),
-      _MetricCard(
-        text: 'Merged',
-        caption: ClosingContent.openSourceCaption,
-        link: ClosingContent.openSourceUrl,
-      ),
+    final cards = [
+      for (final metric in context.content.impact.metrics)
+        _MetricCard(
+          from: metric.from,
+          to: metric.to,
+          suffix: metric.suffix,
+          text: metric.text,
+          caption: metric.caption,
+          link: metric.link,
+        ),
     ];
     final columns = context.responsive(mobile: 1, tablet: 2, desktop: 4);
 

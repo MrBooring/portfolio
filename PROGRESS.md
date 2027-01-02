@@ -134,6 +134,11 @@ CI build artifacts cannot be downloaded from the session either.
 
 - Hero figure is `device_visual.dart` (owner approved); `architecture_visual.dart` is unused, kept to switch back. The "From code to screen" trial was removed.
 
+## Content as JSON
+
+- All copy is in `assets/content/portfolio.json`; `ContentRepository` loads it before the first frame.
+- Next for API integration: add an Appwrite or Firebase `ContentRepository`, with a timeout that falls back to the bundled file, and use it in `lib/main.dart`.
+
 ## Remaining
 
 1. Owner visual check on desktop and a real phone, including frame rate.

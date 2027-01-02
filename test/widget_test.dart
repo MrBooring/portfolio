@@ -1,14 +1,19 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/app/app.dart';
 import 'package:portfolio/core/layout/responsive.dart';
-import 'package:portfolio/data/closing_content.dart';
-import 'package:portfolio/data/portfolio_content.dart';
-import 'package:portfolio/data/project_content.dart';
-import 'package:portfolio/data/skill_content.dart';
+import 'package:portfolio/data/content_repository.dart';
+import 'package:portfolio/data/models/portfolio_data.dart';
 import 'package:portfolio/features/navigation/nav_bar.dart';
+
+final content = PortfolioData.fromJson(
+  jsonDecode(File(AssetContentRepository.path).readAsStringSync()) as Json,
+);
 
 void setWidth(WidgetTester tester, double width) {
   tester.view.physicalSize = Size(width, 900);
@@ -31,6 +36,14 @@ Future<void> reveal(WidgetTester tester, Finder finder) =>
     Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
 
 void main() {
+  test('the bundled content loads', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final loaded = await const AssetContentRepository().load();
+
+    expect(loaded.profile.name, isNotEmpty);
+    expect(loaded.experience, isNotEmpty);
+  });
+
   test('breakpoints map widths to screen sizes', () {
     expect(ScreenSize.fromWidth(599), ScreenSize.mobile);
     expect(ScreenSize.fromWidth(600), ScreenSize.tablet);
@@ -43,13 +56,13 @@ void main() {
         (tester) async {
       setWidth(tester, width);
 
-      await tester.pumpWidget(const PortfolioApp());
+      await tester.pumpWidget(PortfolioApp(content: content));
       // The looping animations never settle, so step through time instead.
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 400));
       }
 
-      expect(find.text(PortfolioContent.name), findsOneWidget);
+      expect(find.text(content.profile.name), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -57,7 +70,7 @@ void main() {
   testWidgets('desktop navigation scrolls to a section', (tester) async {
     setWidth(tester, 1440);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
     await tester.tap(
@@ -75,7 +88,7 @@ void main() {
   testWidgets('mobile menu opens, navigates and closes', (tester) async {
     setWidth(tester, 360);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Open menu'));
@@ -90,7 +103,7 @@ void main() {
 
   testWidgets('mobile menu animates open with motion on', (tester) async {
     setWidth(tester, 360);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pump(const Duration(seconds: 2));
 
     await tester.tap(find.byTooltip('Open menu'));
@@ -104,10 +117,10 @@ void main() {
   testWidgets('each pipeline node shows its role', (tester) async {
     setWidth(tester, 360);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
-    final roles = PortfolioContent.experience.reversed.toList();
+    final roles = content.experience.reversed.toList();
     for (var i = 0; i < roles.length; i++) {
       final node = find.byKey(ValueKey('role-node-$i'));
       await reveal(tester, node);
@@ -120,7 +133,7 @@ void main() {
 
   testWidgets('journey plays by itself and loops', (tester) async {
     setWidth(tester, 1440);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pump(const Duration(seconds: 2));
     await reveal(tester, find.byKey(const ValueKey('role-node-0')));
 
@@ -130,7 +143,7 @@ void main() {
       }
     }
 
-    final roles = PortfolioContent.experience.reversed.toList();
+    final roles = content.experience.reversed.toList();
     expect(find.text(roles.first.problem), findsOneWidget);
     await run(30);
     expect(find.text(roles.last.problem), findsOneWidget);
@@ -143,10 +156,10 @@ void main() {
     testWidgets('project tabs switch at ${width.toInt()}px with motion on',
         (tester) async {
       setWidth(tester, width);
-      await tester.pumpWidget(const PortfolioApp());
+      await tester.pumpWidget(PortfolioApp(content: content));
       await tester.pump(const Duration(seconds: 2));
 
-      for (var i = 0; i < ProjectContent.featured.length; i++) {
+      for (var i = 0; i < content.featuredProjects.length; i++) {
         final tab = find.byKey(ValueKey('project-tab-$i'));
         await reveal(tester, tab);
         await tester.pump(const Duration(seconds: 1));
@@ -155,7 +168,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 300));
         }
         expect(
-          find.text(ProjectContent.featured[i].summary),
+          find.text(content.featuredProjects[i].summary),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
@@ -165,10 +178,10 @@ void main() {
 
   testWidgets('sections reveal when scrolled into view', (tester) async {
     setWidth(tester, 1440);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pump(const Duration(seconds: 2));
 
-    final last = find.text(ClosingContent.degree);
+    final last = find.text(content.education.degree);
     double opacity() => tester
         .widget<Opacity>(
           find.ancestor(of: last, matching: find.byType(Opacity)).first,
@@ -187,17 +200,17 @@ void main() {
   testWidgets('projects and skills are listed', (tester) async {
     setWidth(tester, 320);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
     for (final project in [
-      ...ProjectContent.featured,
-      ...ProjectContent.more,
+      ...content.featuredProjects,
+      ...content.otherProjects,
     ]) {
       // Featured names appear on the tab and in the details.
       expect(find.text(project.name), findsAtLeastNWidgets(1));
     }
-    for (final category in SkillContent.categories) {
+    for (final category in content.skills) {
       expect(find.text(category.name), findsOneWidget);
       for (final skill in category.skills) {
         expect(find.text(skill), findsAtLeastNWidgets(1));
@@ -228,7 +241,7 @@ void main() {
         report(details);
       };
       addTearDown(() => FlutterError.onError = report);
-      await tester.pumpWidget(const PortfolioApp());
+      await tester.pumpWidget(PortfolioApp(content: content));
       await tester.pump(const Duration(seconds: 2));
 
       final scrollable = tester.state<ScrollableState>(
@@ -249,7 +262,7 @@ void main() {
   testWidgets('keyboard scrolls the page', (tester) async {
     setWidth(tester, 1440);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
     await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
@@ -260,7 +273,7 @@ void main() {
 
   testWidgets('wheel notches ease and add up', (tester) async {
     setWidth(tester, 1440);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pump(const Duration(seconds: 2));
 
     final mouse = TestPointer(1, PointerDeviceKind.mouse)
@@ -280,7 +293,7 @@ void main() {
   testWidgets('mobile menu closes on an outside tap', (tester) async {
     setWidth(tester, 360);
     reduceMotion(tester);
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Open menu'));
@@ -304,16 +317,16 @@ void main() {
         return null;
       },
     );
-    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpWidget(PortfolioApp(content: content));
     await tester.pumpAndSettle();
 
-    expect(find.text(ClosingContent.degree), findsOneWidget);
+    expect(find.text(content.education.degree), findsOneWidget);
     expect(find.text('44ms'), findsOneWidget);
 
     await reveal(tester, find.text('Copy email'));
     await tester.tap(find.text('Copy email'));
     await tester.pump();
-    expect(copied, PortfolioContent.email);
+    expect(copied, content.profile.email);
     expect(find.text('Copied'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     expect(find.text('Copy email'), findsOneWidget);

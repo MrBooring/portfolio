@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/equal_height_grid.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
@@ -8,7 +9,6 @@ import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/section_header.dart';
-import '../../data/project_content.dart';
 import 'project_cards.dart';
 import 'project_showcase.dart';
 
@@ -17,8 +17,8 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const featured = ProjectContent.featured;
-    const more = ProjectContent.more;
+    final featured = context.content.featuredProjects;
+    final more = context.content.otherProjects;
 
     return SectionContainer(
       child: Column(
@@ -31,7 +31,7 @@ class ProjectsSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          const RevealOnScroll(
+          RevealOnScroll(
             child: ActiveWhenVisible(
               child: ProjectShowcase(projects: featured),
             ),

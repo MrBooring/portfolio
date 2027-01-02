@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/active_when_visible.dart';
 import '../../core/motion/reduced_motion.dart';
@@ -7,7 +8,6 @@ import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/tech_chip.dart';
-import '../../data/skill_content.dart';
 import 'skill_marquee.dart';
 
 class SkillsSection extends StatelessWidget {
@@ -20,7 +20,7 @@ class SkillsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final category in SkillContent.categories)
+        for (final category in context.content.skills)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: Wrap(
@@ -42,7 +42,7 @@ class SkillsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const categories = SkillContent.categories;
+    final categories = context.content.skills;
 
     return SectionContainer(
       compact: true,

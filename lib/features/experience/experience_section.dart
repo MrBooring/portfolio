@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/active_when_visible.dart';
 import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/section_header.dart';
-import '../../data/portfolio_content.dart';
 import 'experience_journey.dart';
 
 class ExperienceSection extends StatelessWidget {
@@ -13,7 +13,7 @@ class ExperienceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final roles = PortfolioContent.experience.reversed.toList();
+    final roles = context.content.experience.reversed.toList();
     return SectionContainer(
       compact: true,
       child: Column(

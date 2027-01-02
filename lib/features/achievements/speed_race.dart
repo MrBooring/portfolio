@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/motion/reduced_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/glow_card.dart';
-import '../../data/closing_content.dart';
 
 /// Two lanes filling in real time, so the speed-up can be felt.
 class SpeedRace extends StatefulWidget {
@@ -94,19 +94,19 @@ class _SpeedRaceState extends State<SpeedRace>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(ClosingContent.raceTitle, style: theme.textTheme.titleLarge),
+          Text(context.content.impact.raceTitle, style: theme.textTheme.titleLarge),
           const SizedBox(height: AppSpacing.xxs),
-          Text(ClosingContent.raceCaption, style: theme.textTheme.bodyMedium),
+          Text(context.content.impact.raceCaption, style: theme.textTheme.bodyMedium),
           _lane(
             context,
             'Before',
-            ClosingContent.slowMs,
+            context.content.impact.slowMs,
             theme.colorScheme.outline,
           ),
           _lane(
             context,
             'After',
-            ClosingContent.fastMs,
+            context.content.impact.fastMs,
             theme.colorScheme.primary,
           ),
           if (!context.reduceMotion)

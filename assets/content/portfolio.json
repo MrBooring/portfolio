@@ -1,0 +1,333 @@
+{
+  "profile": {
+    "resumeFile": "Siddhant_Vedpathak_Resume.pdf",
+    "name": "Siddhant Vedpathak",
+    "title": "Software Engineer | Flutter & Mobile/Web Engineering",
+    "headline": "Building high-performance digital experiences, one interaction at a time.",
+    "summary": "Software engineer with 4+ years of experience building production-grade cross-platform applications, scalable architectures, and responsive digital experiences.",
+    "email": "sid.ved@outlook.com",
+    "linkedInUrl": "https://www.linkedin.com/in/siddhant-vedpathak",
+    "gitHubUrl": "https://github.com/MrBooring",
+    "aboutTitle": "Engineering that holds up in production",
+    "aboutIntro": "I am a software engineer specializing in Flutter and cross-platform application development.",
+    "aboutBody": "I enjoy building scalable applications, creating reusable UI components, optimizing application performance, and solving engineering challenges.",
+    "domains": [
+      "Fintech",
+      "Healthcare",
+      "Wealth management",
+      "Business applications"
+    ],
+    "backendNote": "Foundational knowledge of Java and Spring Boot, with an interest in backend engineering.",
+    "yearsOfExperience": 4,
+    "highlights": [
+      {
+        "title": "Production",
+        "caption": "Application development for real users"
+      },
+      {
+        "title": "Cross-platform",
+        "caption": "Android, iOS and web with Flutter"
+      },
+      {
+        "title": "Performance",
+        "caption": "Web INP cut from about 1100ms to 120ms"
+      }
+    ]
+  },
+  "impact": {
+    "slowMs": 1100,
+    "fastMs": 120,
+    "raceTitle": "Web interaction delay, before and after",
+    "raceCaption": "INP cut from about 1100ms to 120ms. Both lanes run in real time.",
+    "metrics": [
+      {
+        "from": 583,
+        "to": 44,
+        "suffix": "ms",
+        "caption": "Initial API and authentication latency, down from 583ms through in-memory JWT caching."
+      },
+      {
+        "from": 0,
+        "to": 12,
+        "suffix": "%",
+        "caption": "Smaller application after refactoring three legacy modules."
+      },
+      {
+        "text": "G20",
+        "caption": "Hemo QR was featured at India G20 MedTech Expo 2023."
+      },
+      {
+        "text": "Merged",
+        "caption": "Open-source UI theming fixes for light and dark mode, merged into Resonate by AOSSIE.",
+        "link": "https://github.com/AOSSIE-Org/Resonate/pull/297"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "headline": "1100 → 120ms",
+      "headlineCaption": "Web interaction delay (INP)",
+      "problem": "Investors needed one web platform to manage accounts, access statements and set preferences. Its interactions were slow to respond, with INP at about 1100ms.",
+      "story": "I build features for the platform on a feature-based MVVM architecture with Flutter and Riverpod, and I worked on its web interaction performance, bringing INP down to about 120ms, an 89% improvement. I also contribute to security, authentication, environment configuration and CI/CD.",
+      "shortName": "Mphasis",
+      "years": "2026 – now",
+      "company": "Mphasis Limited",
+      "role": "Software Engineer",
+      "period": "Jan 2026 – Present",
+      "project": "Client Portal",
+      "stack": [
+        "Flutter",
+        "Riverpod",
+        "Dio",
+        "GoRouter"
+      ]
+    },
+    {
+      "headline": "Razorpay",
+      "headlineCaption": "Payment gateway integrated",
+      "problem": "Businesses need to follow their money and their project work side by side. The app had to bring payments, order tracking and team collaboration into one place.",
+      "story": "I developed the payment management, order tracking and collaboration features and integrated the Razorpay gateway, so payments happen in the same app that tracks the work.",
+      "shortName": "Kranti",
+      "years": "2025 – 26",
+      "company": "Kranti Dynamics",
+      "role": "Flutter Developer",
+      "period": "Jun 2025 – Jan 2026",
+      "project": "PayTrakz",
+      "stack": [
+        "Flutter",
+        "Razorpay"
+      ]
+    },
+    {
+      "headline": "12%",
+      "headlineCaption": "Smaller application",
+      "problem": "Three legacy modules were due for a rebuild. They needed to become modern Flutter components that would be easier to maintain.",
+      "story": "I refactored all three, developed and debugged prototypes, and worked closely with the design and backend teams. Application size dropped by 12% and maintainability improved.",
+      "shortName": "Kranti",
+      "years": "2024 – 25",
+      "company": "Kranti Dynamics",
+      "role": "Junior Flutter Developer Intern",
+      "period": "Apr 2024 – May 2025",
+      "stack": [
+        "Flutter"
+      ]
+    },
+    {
+      "headline": "15%",
+      "headlineCaption": "Less development time",
+      "problem": "New projects needed a reusable starting point, so that common front-end work would not have to be built again each time.",
+      "story": "I spearheaded modular templates for future projects, which made the code reusable, cut development time by 15% and sped up front-end development cycles by 50%.",
+      "shortName": "Pisyst",
+      "years": "2022 – 24",
+      "company": "Pisyst India Pvt. Ltd",
+      "role": "Full Stack Developer Intern",
+      "period": "Aug 2022 – Mar 2024"
+    }
+  ],
+  "featuredProjects": [
+    {
+      "name": "Hemo QR",
+      "category": "Healthcare technology",
+      "summary": "Smartphone haemoglobin screening: scan a test strip with the camera and read the result.",
+      "highlights": [
+        "Integrated camera functionality for rapid screening.",
+        "Delivered real-time screening results.",
+        "Featured at India G20 MedTech Expo 2023."
+      ],
+      "stack": [
+        "Flutter"
+      ],
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.smartqr.hemoqr"
+        },
+        {
+          "label": "Project link",
+          "url": "https://bit.ly/hemoqr"
+        }
+      ],
+      "motif": "scan"
+    },
+    {
+      "name": "PayTrakz",
+      "category": "Business finance",
+      "summary": "Expense and project tracking for businesses and professionals.",
+      "highlights": [
+        "Payment management.",
+        "Order tracking.",
+        "Team collaboration.",
+        "Razorpay integration."
+      ],
+      "stack": [
+        "Flutter",
+        "Razorpay"
+      ],
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.infobytestechnosys.paytrakz"
+        }
+      ],
+      "motif": "ledger"
+    },
+    {
+      "name": "Oil Edge",
+      "category": "B2B bidding and distribution · MVP",
+      "summary": "I identified the business opportunity and onboarded the client by turning their requirements into a proposed software solution.",
+      "highlights": [
+        "Bidding and negotiation between buyers and sellers.",
+        "Price visibility across oil products.",
+        "Order, delivery and payment details."
+      ],
+      "motif": "droplet",
+      "screenshots": [
+        "assets/images/projects/oil_edge_home.jpg",
+        "assets/images/projects/oil_edge_bid.jpg"
+      ],
+      "note": "Screens from the MVP concept, with sample data."
+    },
+    {
+      "name": "Client Portal",
+      "category": "Wealth management",
+      "summary": "A platform where investors manage their accounts.",
+      "highlights": [
+        "Account management and statement access.",
+        "User preferences.",
+        "Feature-based architecture.",
+        "Performance optimization."
+      ],
+      "stack": [
+        "Flutter",
+        "Riverpod",
+        "Dio",
+        "GoRouter"
+      ],
+      "motif": "shield",
+      "note": "Confidential work, so no screenshots."
+    }
+  ],
+  "otherProjects": [
+    {
+      "name": "PrePapQR",
+      "category": "Health",
+      "summary": "Companion app for a paper-sensor vaginal pH test kit.",
+      "highlights": [],
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.smartqr.prepapqr"
+        }
+      ]
+    },
+    {
+      "name": "Vital Stats",
+      "category": "Health companion",
+      "summary": "Tracks exercise, water, calories and sleep, stored locally.",
+      "highlights": [],
+      "stack": [
+        "Flutter",
+        "GetX",
+        "sqflite"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MrBooring/Vital_Stats"
+        }
+      ],
+      "screenshots": [
+        "assets/images/projects/vital_stats_intro.jpg",
+        "assets/images/projects/vital_stats_home.jpg"
+      ]
+    },
+    {
+      "name": "Sign Language Translator",
+      "category": "Accessibility",
+      "summary": "Turns English text or speech into hand-sign demonstrations.",
+      "highlights": [],
+      "stack": [
+        "Flutter",
+        "GetX",
+        "Speech to text"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MrBooring/Eng-to-Hand-Sign-Langwage-Translator"
+        }
+      ]
+    },
+    {
+      "name": "Fanbuku",
+      "category": "Fantasy sports · no longer online",
+      "summary": "Basketball fantasy game with PayPal payments, push notifications and Firebase.",
+      "highlights": [],
+      "stack": [
+        "Flutter",
+        "GetX",
+        "Firebase"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "skills": [
+        "Dart",
+        "Java"
+      ]
+    },
+    {
+      "name": "Mobile development",
+      "skills": [
+        "Flutter",
+        "Android",
+        "iOS",
+        "Responsive UI"
+      ]
+    },
+    {
+      "name": "Architecture",
+      "skills": [
+        "MVVM",
+        "Feature-based architecture",
+        "Reusable components"
+      ]
+    },
+    {
+      "name": "State management",
+      "skills": [
+        "Riverpod",
+        "GetX"
+      ]
+    },
+    {
+      "name": "Backend & APIs",
+      "skills": [
+        "REST APIs",
+        "Dio",
+        "Firebase",
+        "Spring Boot (foundational)",
+        "Payment gateway integration"
+      ]
+    },
+    {
+      "name": "Tools & platforms",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Linux",
+        "Postman",
+        "Azure DevOps",
+        "AWS (foundational)"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Computer Applications (BCA)",
+    "college": "S M Joshi College, Pune",
+    "studyYears": "2022 – 2025"
+  },
+  "contactTitle": "Have an interesting idea? Let's build something great."
+}

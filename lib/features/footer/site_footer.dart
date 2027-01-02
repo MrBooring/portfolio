@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/theme/app_breakpoints.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/social_link.dart';
-import '../../data/portfolio_content.dart';
 
 class SiteFooter extends StatelessWidget {
   const SiteFooter({super.key, required this.onBackToTop});
@@ -35,19 +35,19 @@ class SiteFooter extends StatelessWidget {
                 runSpacing: AppSpacing.sm,
                 children: [
                   Text(
-                    '© ${DateTime.now().year} ${PortfolioContent.name}',
+                    '© ${DateTime.now().year} ${context.content.profile.name}',
                     style: theme.textTheme.labelMedium,
                   ),
-                  const Wrap(
+                  Wrap(
                     spacing: AppSpacing.md,
                     children: [
                       SocialLink(
                         label: 'GitHub',
-                        url: PortfolioContent.gitHubUrl,
+                        url: context.content.profile.gitHubUrl,
                       ),
                       SocialLink(
                         label: 'LinkedIn',
-                        url: PortfolioContent.linkedInUrl,
+                        url: context.content.profile.linkedInUrl,
                       ),
                     ],
                   ),

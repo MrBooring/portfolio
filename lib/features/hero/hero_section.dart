@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/motion/reduced_motion.dart';
 import '../../core/theme/app_breakpoints.dart';
@@ -8,7 +9,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/link_opener.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/social_link.dart';
-import '../../data/portfolio_content.dart';
 import 'device_visual.dart';
 import 'particle_logo.dart';
 import 'reveal_text.dart';
@@ -71,7 +71,7 @@ class _HeroSectionState extends State<HeroSection>
         _fade(
           0,
           Text(
-            PortfolioContent.name,
+            context.content.profile.name,
             style: theme.textTheme.titleLarge?.copyWith(
               color: theme.colorScheme.primary,
             ),
@@ -80,18 +80,18 @@ class _HeroSectionState extends State<HeroSection>
         const SizedBox(height: AppSpacing.xs),
         _fade(
           0.05,
-          Text(PortfolioContent.title, style: theme.textTheme.labelMedium),
+          Text(context.content.profile.title, style: theme.textTheme.labelMedium),
         ),
         const SizedBox(height: AppSpacing.lg),
         RevealText(
-          text: PortfolioContent.headline,
+          text: context.content.profile.headline,
           animation: _intro,
           style: theme.textTheme.displayMedium,
         ),
         const SizedBox(height: AppSpacing.lg),
         _fade(
           0.5,
-          Text(PortfolioContent.summary, style: theme.textTheme.bodyLarge),
+          Text(context.content.profile.summary, style: theme.textTheme.bodyLarge),
         ),
         const SizedBox(height: AppSpacing.xl),
         _fade(
@@ -117,7 +117,7 @@ class _HeroSectionState extends State<HeroSection>
                 variant: AppButtonVariant.secondary,
                 onPressed: () => LinkOpener.open(
                   context,
-                  Uri.base.resolve(PortfolioContent.resumeFile),
+                  Uri.base.resolve(context.content.profile.resumeFile),
                 ),
               ),
             ],
@@ -126,11 +126,11 @@ class _HeroSectionState extends State<HeroSection>
         const SizedBox(height: AppSpacing.md),
         _fade(
           0.65,
-          const Wrap(
+          Wrap(
             spacing: AppSpacing.md,
             children: [
-              SocialLink(label: 'GitHub', url: PortfolioContent.gitHubUrl),
-              SocialLink(label: 'LinkedIn', url: PortfolioContent.linkedInUrl),
+              SocialLink(label: 'GitHub', url: context.content.profile.gitHubUrl),
+              SocialLink(label: 'LinkedIn', url: context.content.profile.linkedInUrl),
             ],
           ),
         ),

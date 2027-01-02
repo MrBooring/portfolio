@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/content_scope.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/reveal_on_scroll.dart';
@@ -8,7 +9,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/glow_card.dart';
 import '../../core/widgets/section_header.dart';
 import '../../core/widgets/tech_chip.dart';
-import '../../data/portfolio_content.dart';
 
 /// Bento layout: a statement card beside highlight tiles.
 class AboutSection extends StatelessWidget {
@@ -24,10 +24,10 @@ class AboutSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const RevealOnScroll(
+          RevealOnScroll(
             child: SectionHeader(
               eyebrow: 'About',
-              title: PortfolioContent.aboutTitle,
+              title: context.content.profile.aboutTitle,
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -65,23 +65,23 @@ class _Statement extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            PortfolioContent.aboutIntro,
+            context.content.profile.aboutIntro,
             style: theme.textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(PortfolioContent.aboutBody, style: theme.textTheme.bodyLarge),
+          Text(context.content.profile.aboutBody, style: theme.textTheme.bodyLarge),
           const SizedBox(height: AppSpacing.xl),
           Wrap(
             spacing: AppSpacing.xs,
             runSpacing: AppSpacing.xs,
             children: [
-              for (final domain in PortfolioContent.domains) TechChip(domain),
+              for (final domain in context.content.profile.domains) TechChip(domain),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
           const Divider(),
           const SizedBox(height: AppSpacing.md),
-          Text(PortfolioContent.backendNote, style: theme.textTheme.bodyMedium),
+          Text(context.content.profile.backendNote, style: theme.textTheme.bodyMedium),
         ],
       ),
     );
@@ -91,37 +91,34 @@ class _Statement extends StatelessWidget {
 class _Highlights extends StatelessWidget {
   const _Highlights();
 
-  static const List<Widget> _tiles = [
-    _YearsTile(),
-    _Tile(
-      icon: Icons.rocket_launch_outlined,
-      title: 'Production',
-      caption: 'Application development for real users',
-    ),
-    _Tile(
-      icon: Icons.devices_outlined,
-      title: 'Cross-platform',
-      caption: 'Android, iOS and web with Flutter',
-    ),
-    _Tile(
-      icon: Icons.speed_outlined,
-      title: 'Performance',
-      caption: 'Web INP cut from about 1100ms to 120ms',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    const icons = [
+      Icons.rocket_launch_outlined,
+      Icons.devices_outlined,
+      Icons.speed_outlined,
+    ];
+    final highlights = context.content.profile.highlights;
+    final tiles = <Widget>[
+      const _YearsTile(),
+      for (var i = 0; i < highlights.length; i++)
+        _Tile(
+          icon: icons[i % icons.length],
+          title: highlights[i].title,
+          caption: highlights[i].caption,
+        ),
+    ];
+
     Widget tile(int index) => RevealOnScroll(
           delay: AppMotion.stagger * index,
-          child: _tiles[index],
+          child: tiles[index],
         );
 
     if (context.screenSize == ScreenSize.mobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < _tiles.length; i++) ...[
+          for (var i = 0; i < tiles.length; i++) ...[
             if (i > 0) const SizedBox(height: AppSpacing.md),
             tile(i),
           ],
@@ -131,7 +128,7 @@ class _Highlights extends StatelessWidget {
 
     return Column(
       children: [
-        for (var row = 0; row < _tiles.length; row += 2) ...[
+        for (var row = 0; row < tiles.length; row += 2) ...[
           if (row > 0) const SizedBox(height: AppSpacing.md),
           IntrinsicHeight(
             child: Row(
@@ -139,7 +136,11 @@ class _Highlights extends StatelessWidget {
               children: [
                 Expanded(child: tile(row)),
                 const SizedBox(width: AppSpacing.md),
-                Expanded(child: tile(row + 1)),
+                Expanded(
+                  child: row + 1 < tiles.length
+                      ? tile(row + 1)
+                      : const SizedBox.shrink(),
+                ),
               ],
             ),
           ),
@@ -158,7 +159,7 @@ class _YearsTile extends StatelessWidget {
     return RevealOnScroll(
       builder: (context, progress, child) => _Tile(
         icon: Icons.timeline,
-        title: '${(4 * progress).round()}+',
+        title: '${(context.content.profile.yearsOfExperience * progress).round()}+',
         caption: 'Years of experience',
         large: true,
       ),
