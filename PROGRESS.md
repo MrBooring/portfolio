@@ -139,6 +139,7 @@ CI build artifacts cannot be downloaded from the session either.
 - All copy is in `assets/content/portfolio.json`; `ContentRepository` loads it before the first frame.
 - Firestore (project `portfolio-163c9`) is read over REST from `content/portfolio`, string field `json`, with a 3s fallback to the bundled file. Rules are in `firestore.rules`. Owner still to add the document and publish the rules.
 - Hosting stays on GitHub Pages.
+- "Buy me a coffee" appears in Contact once `profile.supportUrl` holds a Razorpay Payment Page link (JSON and Firestore). No backend or keys in the repo.
 
 ## Remaining
 

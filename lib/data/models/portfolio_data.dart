@@ -41,6 +41,7 @@ class Profile {
         linkedInUrl = json['linkedInUrl'] as String,
         gitHubUrl = json['gitHubUrl'] as String,
         resumeFile = json['resumeFile'] as String,
+        supportUrl = json['supportUrl'] as String? ?? '',
         aboutTitle = json['aboutTitle'] as String,
         aboutIntro = json['aboutIntro'] as String,
         aboutBody = json['aboutBody'] as String,
@@ -56,6 +57,9 @@ class Profile {
   final String email;
   final String linkedInUrl;
   final String gitHubUrl;
+
+  /// Razorpay Payment Page. Empty hides the button.
+  final String supportUrl;
 
   /// Served from the web folder. Has no phone number or address.
   final String resumeFile;

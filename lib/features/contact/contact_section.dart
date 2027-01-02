@@ -107,6 +107,17 @@ class _ContactSectionState extends State<ContactSection> {
                   ),
                 ],
               ),
+              if (context.content.profile.supportUrl.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.md),
+                TextButton.icon(
+                  onPressed: () => LinkOpener.open(
+                    context,
+                    Uri.parse(context.content.profile.supportUrl),
+                  ),
+                  icon: const Icon(Icons.local_cafe_outlined),
+                  label: const Text('Buy me a coffee'),
+                ),
+              ],
               const SizedBox(height: AppSpacing.md),
               Wrap(
                 spacing: AppSpacing.md,

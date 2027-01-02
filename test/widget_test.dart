@@ -340,6 +340,28 @@ void main() {
     expect(find.byType(ListTile), findsNothing);
   });
 
+  for (final url in ['', 'https://rzp.io/example']) {
+    testWidgets('coffee button ${url.isEmpty ? 'hidden' : 'shown'}',
+        (tester) async {
+      setWidth(tester, 360);
+      reduceMotion(tester);
+      final json = jsonDecode(
+        File(AssetContentRepository.path).readAsStringSync(),
+      ) as Json;
+      (json['profile'] as Json)['supportUrl'] = url;
+
+      await tester.pumpWidget(
+        PortfolioApp(content: PortfolioData.fromJson(json)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Buy me a coffee'),
+        url.isEmpty ? findsNothing : findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('email copies and back to top works', (tester) async {
     setWidth(tester, 360);
     reduceMotion(tester);
