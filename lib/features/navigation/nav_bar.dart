@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/layout/responsive.dart';
@@ -34,6 +35,10 @@ class _NavBarState extends State<NavBar> {
   void _select(PortfolioSection section) {
     setState(() => _menuOpen = false);
     widget.onSelected(section);
+  }
+
+  void _close() {
+    if (_menuOpen) setState(() => _menuOpen = false);
   }
 
   Widget _menu(BuildContext context, bool open) {
@@ -85,7 +90,7 @@ class _NavBarState extends State<NavBar> {
     final menuOpen = _menuOpen && !desktop;
     final solid = widget.scrolled || menuOpen;
 
-    return AnimatedContainer(
+    final bar = AnimatedContainer(
       duration: context.motion(AppMotion.medium),
       decoration: BoxDecoration(
         color: colors.surface.withValues(alpha: solid ? 0.94 : 0),
@@ -140,6 +145,11 @@ class _NavBarState extends State<NavBar> {
           ),
         ),
       ),
+    );
+
+    return CallbackShortcuts(
+      bindings: {const SingleActivator(LogicalKeyboardKey.escape): _close},
+      child: TapRegion(onTapOutside: (_) => _close(), child: bar),
     );
   }
 }

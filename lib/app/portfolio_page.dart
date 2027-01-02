@@ -94,6 +94,16 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   Widget build(BuildContext context) {
+    return PrimaryScrollController(
+      controller: _scroll,
+      child: Focus(
+        autofocus: true,
+        child: _page(),
+      ),
+    );
+  }
+
+  Widget _page() {
     return Scaffold(
       body: MouseRegion(
         onHover: (event) => _pointer.value = event.localPosition,
@@ -104,7 +114,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
             Positioned.fill(
               child: SelectionArea(
                 child: SingleChildScrollView(
-                  controller: _scroll,
+                  primary: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -113,13 +123,13 @@ class _PortfolioPageState extends State<PortfolioPage> {
                         visible: _heroVisible,
                         onViewProjects: () => _goTo(PortfolioSection.projects),
                       ),
+                      const AchievementsSection(),
+                      SkillsSection(key: _keys[PortfolioSection.skills]),
                       AboutSection(key: _keys[PortfolioSection.about]),
                       ExperienceSection(
                         key: _keys[PortfolioSection.experience],
                       ),
                       ProjectsSection(key: _keys[PortfolioSection.projects]),
-                      SkillsSection(key: _keys[PortfolioSection.skills]),
-                      const AchievementsSection(),
                       const EducationSection(),
                       ContactSection(key: _keys[PortfolioSection.contact]),
                       SiteFooter(

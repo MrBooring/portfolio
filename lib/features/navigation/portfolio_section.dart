@@ -1,10 +1,10 @@
 /// Page sections in scroll order.
 enum PortfolioSection {
   home('Home'),
+  skills('Skills'),
   about('About'),
   experience('Experience'),
   projects('Projects'),
-  skills('Skills'),
   contact('Contact');
 
   const PortfolioSection(this.label);

@@ -45,17 +45,47 @@ class _AmbientBackgroundState extends State<AmbientBackground>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: CustomPaint(
-        size: Size.infinite,
-        painter: _AmbientPainter(
-          colors: Theme.of(context).colorScheme,
-          drift: _drift,
-          pointer: widget.pointer,
+    final colors = Theme.of(context).colorScheme;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(child: CustomPaint(painter: _GridPainter(colors))),
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: _AmbientPainter(
+              colors: colors,
+              drift: _drift,
+              pointer: widget.pointer,
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
+}
+
+class _GridPainter extends CustomPainter {
+  const _GridPainter(this.colors);
+
+  final ColorScheme colors;
+
+  static const double _cell = 64;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final grid = Paint()
+      ..color = colors.outlineVariant.withValues(alpha: 0.28)
+      ..strokeWidth = 1;
+    for (double x = 0; x <= size.width; x += _cell) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    }
+    for (double y = 0; y <= size.height; y += _cell) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GridPainter oldDelegate) => oldDelegate.colors != colors;
 }
 
 class _AmbientPainter extends CustomPainter {
@@ -68,8 +98,6 @@ class _AmbientPainter extends CustomPainter {
   final ColorScheme colors;
   final Animation<double> drift;
   final ValueNotifier<Offset?> pointer;
-
-  static const double _cell = 64;
 
   void _light(Canvas canvas, Offset center, double radius, Color color) {
     final rect = Rect.fromCircle(center: center, radius: radius);
@@ -85,16 +113,6 @@ class _AmbientPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final grid = Paint()
-      ..color = colors.outlineVariant.withValues(alpha: 0.28)
-      ..strokeWidth = 1;
-    for (double x = 0; x <= size.width; x += _cell) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-    for (double y = 0; y <= size.height; y += _cell) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
-
     final angle = drift.value * math.pi * 2;
     _light(
       canvas,

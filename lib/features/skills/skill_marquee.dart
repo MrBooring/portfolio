@@ -5,7 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/tech_chip.dart';
 import '../../data/models/skill_category.dart';
 
-/// One endlessly drifting row of skills. Hovering holds it still.
+/// One endlessly drifting row of skills. Hovering or pressing holds it still.
 class SkillMarquee extends StatefulWidget {
   const SkillMarquee({
     super.key,
@@ -35,6 +35,11 @@ class _SkillMarqueeState extends State<SkillMarquee>
   void dispose() {
     _loop.dispose();
     super.dispose();
+  }
+
+  /// A mouse is still hovering after a click, so only touch resumes here.
+  void _release(PointerDeviceKind kind) {
+    if (kind != PointerDeviceKind.mouse) _loop.repeat();
   }
 
   /// Half of the strip. Listed twice so it always outruns the screen.
@@ -76,8 +81,12 @@ class _SkillMarqueeState extends State<SkillMarquee>
       child: MouseRegion(
         onEnter: (_) => _loop.stop(),
         onExit: (_) => _loop.repeat(),
-        // Fades both ends.
-        child: ShaderMask(
+        child: Listener(
+          onPointerDown: (_) => _loop.stop(),
+          onPointerUp: (event) => _release(event.kind),
+          onPointerCancel: (event) => _release(event.kind),
+          // Fades both ends.
+          child: ShaderMask(
           blendMode: BlendMode.dstIn,
           shaderCallback: (bounds) {
             final solid = Theme.of(context).colorScheme.onSurface;
@@ -111,6 +120,7 @@ class _SkillMarqueeState extends State<SkillMarquee>
               ),
             ),
           ),
+        ),
         ),
       ),
     );

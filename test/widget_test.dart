@@ -22,10 +22,8 @@ void reduceMotion(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 }
 
-double scrollOffset(WidgetTester tester) => tester
-    .widget<SingleChildScrollView>(find.byType(SingleChildScrollView).first)
-    .controller!
-    .offset;
+double scrollOffset(WidgetTester tester) =>
+    tester.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
 
 /// Centres a target so the fixed navigation bar cannot cover it.
 Future<void> reveal(WidgetTester tester, Finder finder) =>
@@ -205,6 +203,65 @@ void main() {
       }
     }
     expect(tester.takeException(), isNull);
+  });
+
+  // Layout overflows throw, so walking the page catches them.
+  for (final (size, textScale) in [
+    (const Size(320, 640), 1.0),
+    (const Size(360, 740), 1.5),
+    (const Size(740, 360), 1.0),
+    (const Size(768, 1024), 1.3),
+    (const Size(1440, 900), 1.0),
+  ]) {
+    testWidgets(
+        'no overflow from top to bottom at ${size.width.toInt()}x'
+        '${size.height.toInt()}, text x$textScale', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(const PortfolioApp());
+      await tester.pump(const Duration(seconds: 2));
+
+      final scrollable = tester.state<ScrollableState>(
+        find.byType(Scrollable).first,
+      );
+      for (var y = 0.0;
+          y < scrollable.position.maxScrollExtent;
+          y += size.height * 0.8) {
+        scrollable.position.jumpTo(y);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
+
+  testWidgets('keyboard scrolls the page', (tester) async {
+    setWidth(tester, 1440);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+    await tester.pumpAndSettle();
+
+    expect(scrollOffset(tester), greaterThan(0));
+  });
+
+  testWidgets('mobile menu closes on an outside tap', (tester) async {
+    setWidth(tester, 360);
+    reduceMotion(tester);
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(180, 880));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListTile), findsNothing);
   });
 
   testWidgets('email copies and back to top works', (tester) async {
