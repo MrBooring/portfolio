@@ -114,3 +114,10 @@ CI build artifacts cannot be downloaded from the session either.
    Deployment is the owner's, later.
 3. Skills are now three drifting rows (owner found the card grid too big).
 4. Not approved yet: About as instrument dials.
+
+## Next session (Phase 6, not started)
+
+1. Owner request: move "Measured impact" (Achievements) and "Technical toolkit" (Skills) to directly after the hero, in that order, then About, Experience, Projects, Education, Contact.
+   - Reorder in `lib/app/portfolio_page.dart`; check nav link order (`portfolio_section.dart`), active-link scroll logic and tests.
+2. Phase 6: motion polish, responsiveness, mobile nav, overflow, performance, accessibility and reduced motion.
+3. Work from branch `phase-5-closing`.
