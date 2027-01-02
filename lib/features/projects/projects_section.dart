@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/layout/equal_height_grid.dart';
 import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
+import '../../core/motion/active_when_visible.dart';
 import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/section_header.dart';
 import '../../data/project_content.dart';
 import 'project_cards.dart';
+import 'project_showcase.dart';
 
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
@@ -29,15 +31,11 @@ class ProjectsSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          for (var i = 0; i < featured.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.lg),
-            RevealOnScroll(
-              child: FeaturedProjectCard(
-                project: featured[i],
-                reversed: i.isOdd,
-              ),
+          const RevealOnScroll(
+            child: ActiveWhenVisible(
+              child: ProjectShowcase(projects: featured),
             ),
-          ],
+          ),
           const SizedBox(height: AppSpacing.xxl),
           RevealOnScroll(
             child: Text(

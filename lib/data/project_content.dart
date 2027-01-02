@@ -49,6 +49,7 @@ abstract final class ProjectContent {
         'Price visibility across oil products.',
         'Order, delivery and payment details.',
       ],
+      motif: ProjectMotif.droplet,
       screenshots: [
         '$_images/oil_edge_home.jpg',
         '$_images/oil_edge_bid.jpg',

@@ -1,15 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/layout/responsive.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/glow_card.dart';
 import '../../core/widgets/social_link.dart';
 import '../../core/widgets/tech_chip.dart';
 import '../../data/models/project.dart';
-import 'project_visual.dart';
 
-class _Details extends StatelessWidget {
-  const _Details({required this.project, required this.compact});
+/// Text, stack and links for one project.
+class ProjectDetails extends StatelessWidget {
+  const ProjectDetails({super.key, required this.project, required this.compact});
 
   final Project project;
   final bool compact;
@@ -85,46 +84,6 @@ class _Details extends StatelessWidget {
   }
 }
 
-/// Large card; on desktop the artwork alternates sides.
-class FeaturedProjectCard extends StatelessWidget {
-  const FeaturedProjectCard({
-    super.key,
-    required this.project,
-    required this.reversed,
-  });
-
-  final Project project;
-  final bool reversed;
-
-  @override
-  Widget build(BuildContext context) {
-    final details = _Details(project: project, compact: false);
-    final visual = ProjectVisual(project: project);
-
-    return GlowCard(
-      padding: EdgeInsets.all(
-        context.responsive(mobile: AppSpacing.md, desktop: AppSpacing.xl),
-      ),
-      child: context.screenSize == ScreenSize.desktop
-          ? Row(
-              children: [
-                Expanded(flex: 5, child: reversed ? visual : details),
-                const SizedBox(width: AppSpacing.xxl),
-                Expanded(flex: 5, child: reversed ? details : visual),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                visual,
-                const SizedBox(height: AppSpacing.lg),
-                details,
-              ],
-            ),
-    );
-  }
-}
-
 class CompactProjectCard extends StatelessWidget {
   const CompactProjectCard({super.key, required this.project});
 
@@ -138,7 +97,7 @@ class CompactProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Details(project: project, compact: true),
+          ProjectDetails(project: project, compact: true),
           if (project.screenshots.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             Wrap(

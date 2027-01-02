@@ -1,5 +1,5 @@
-/// Abstract artwork used when a project has no publishable screenshots.
-enum ProjectMotif { scan, ledger, shield }
+/// Shape the particles form for a project.
+enum ProjectMotif { scan, ledger, droplet, shield }
 
 class ProjectLink {
   const ProjectLink(this.label, this.url);

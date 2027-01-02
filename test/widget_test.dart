@@ -96,23 +96,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('experience lists every role', (tester) async {
+  testWidgets('each pipeline node shows its role', (tester) async {
     setWidth(tester, 360);
     reduceMotion(tester);
     await tester.pumpWidget(const PortfolioApp());
     await tester.pumpAndSettle();
 
-    for (final item in PortfolioContent.experience) {
-      expect(find.text(item.period), findsOneWidget);
+    final roles = PortfolioContent.experience.reversed.toList();
+    for (var i = 0; i < roles.length; i++) {
+      final node = find.byKey(ValueKey('role-node-$i'));
+      await tester.ensureVisible(node);
+      await tester.tap(node);
+      await tester.pumpAndSettle();
+      expect(find.text(roles[i].period), findsOneWidget);
     }
+    expect(tester.takeException(), isNull);
   });
+
+  for (final width in [360.0, 1440.0]) {
+    testWidgets('project tabs switch at ${width.toInt()}px with motion on',
+        (tester) async {
+      setWidth(tester, width);
+      await tester.pumpWidget(const PortfolioApp());
+      await tester.pump(const Duration(seconds: 2));
+
+      for (var i = 0; i < ProjectContent.featured.length; i++) {
+        final tab = find.byKey(ValueKey('project-tab-$i'));
+        await tester.ensureVisible(tab);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(tab);
+        for (var f = 0; f < 10; f++) {
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        expect(tester.takeException(), isNull);
+      }
+    });
+  }
 
   testWidgets('sections reveal when scrolled into view', (tester) async {
     setWidth(tester, 1440);
     await tester.pumpWidget(const PortfolioApp());
     await tester.pump(const Duration(seconds: 2));
 
-    final last = find.text(PortfolioContent.experience.last.company);
+    final last = find.text(SkillContent.categories.last.name);
     double opacity() => tester
         .widget<Opacity>(
           find.ancestor(of: last, matching: find.byType(Opacity)).first,
@@ -138,7 +164,8 @@ void main() {
       ...ProjectContent.featured,
       ...ProjectContent.more,
     ]) {
-      expect(find.text(project.name), findsOneWidget);
+      // Featured names appear on the tab and in the details.
+      expect(find.text(project.name), findsAtLeastNWidgets(1));
     }
     for (final category in SkillContent.categories) {
       expect(find.text(category.name), findsOneWidget);

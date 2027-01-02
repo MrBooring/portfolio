@@ -44,6 +44,8 @@ abstract final class PortfolioContent {
   /// Newest first.
   static const List<Experience> experience = [
     Experience(
+      shortName: 'Mphasis',
+      years: '2026 – now',
       company: 'Mphasis Limited',
       role: 'Software Engineer',
       period: 'Jan 2026 – Present',
@@ -61,6 +63,8 @@ abstract final class PortfolioContent {
       stack: ['Flutter', 'Riverpod', 'Dio', 'GoRouter'],
     ),
     Experience(
+      shortName: 'Kranti',
+      years: '2025 – 26',
       company: 'Kranti Dynamics',
       role: 'Flutter Developer',
       period: 'Jun 2025 – Jan 2026',
@@ -74,6 +78,8 @@ abstract final class PortfolioContent {
       stack: ['Flutter', 'Razorpay'],
     ),
     Experience(
+      shortName: 'Kranti',
+      years: '2024 – 25',
       company: 'Kranti Dynamics',
       role: 'Junior Flutter Developer Intern',
       period: 'Apr 2024 – May 2025',
@@ -87,6 +93,8 @@ abstract final class PortfolioContent {
       stack: ['Flutter'],
     ),
     Experience(
+      shortName: 'Pisyst',
+      years: '2022 – 24',
       company: 'Pisyst India Pvt. Ltd',
       role: 'Full Stack Developer Intern',
       period: 'Aug 2022 – Mar 2024',

@@ -1,0 +1,234 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/motion/reduced_motion.dart';
+import '../../core/theme/app_motion.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../data/models/experience.dart';
+
+/// Curved wire with one node per role, carrying moving signals.
+class PipelineWire extends StatefulWidget {
+  const PipelineWire({
+    super.key,
+    required this.roles,
+    required this.selected,
+    required this.onSelected,
+    required this.showNames,
+  });
+
+  /// Oldest first.
+  final List<Experience> roles;
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  /// False on narrow screens, where only the years fit.
+  final bool showNames;
+
+  @override
+  State<PipelineWire> createState() => _PipelineWireState();
+}
+
+class _PipelineWireState extends State<PipelineWire>
+    with SingleTickerProviderStateMixin {
+  static const double _height = 190;
+
+  late final AnimationController _loop = AnimationController(
+    vsync: this,
+    duration: AppMotion.visualLoop,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (context.reduceMotion) {
+      _loop.stop();
+    } else if (!_loop.isAnimating) {
+      _loop.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _loop.dispose();
+    super.dispose();
+  }
+
+  static Offset _node(int i, int count, double width) {
+    final slot = width / count;
+    return Offset(slot * (i + 0.5), i.isEven ? 100 : 48);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      height: _height,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final count = widget.roles.length;
+          final points = [
+            for (var i = 0; i < count; i++) _node(i, count, width),
+          ];
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _WirePainter(
+                      loop: _loop,
+                      points: points,
+                      selected: widget.selected,
+                      colors: theme.colorScheme,
+                    ),
+                  ),
+                ),
+              ),
+              for (var i = 0; i < count; i++)
+                Positioned(
+                  left: points[i].dx - width / count / 2,
+                  top: points[i].dy - AppSpacing.lg,
+                  width: width / count,
+                  child: _NodeButton(
+                    key: ValueKey('role-node-$i'),
+                    role: widget.roles[i],
+                    selected: i == widget.selected,
+                    showName: widget.showNames,
+                    onTap: () => widget.onSelected(i),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _NodeButton extends StatelessWidget {
+  const _NodeButton({
+    super.key,
+    required this.role,
+    required this.selected,
+    required this.showName,
+    required this.onTap,
+  });
+
+  final Experience role;
+  final bool selected;
+  final bool showName;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = selected ? theme.colorScheme.primary : null;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '${role.company}, ${role.role}, ${role.period}',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        onTap: onTap,
+        child: Column(
+          children: [
+            const SizedBox(height: AppSpacing.touchTarget + AppSpacing.xs),
+            if (showName)
+              Text(
+                role.shortName,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(color: color),
+              ),
+            Text(
+              // The start year alone fits narrow screens.
+              showName ? role.years : role.years.split(' ').first,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              style: theme.textTheme.labelMedium?.copyWith(color: color),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WirePainter extends CustomPainter {
+  _WirePainter({
+    required this.loop,
+    required this.points,
+    required this.selected,
+    required this.colors,
+  }) : super(repaint: loop);
+
+  final Animation<double> loop;
+  final List<Offset> points;
+  final int selected;
+  final ColorScheme colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()..moveTo(points.first.dx, points.first.dy);
+    for (var i = 1; i < points.length; i++) {
+      final a = points[i - 1];
+      final b = points[i];
+      final mid = (a.dx + b.dx) / 2;
+      path.cubicTo(mid, a.dy, mid, b.dy, b.dx, b.dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = colors.outline,
+    );
+
+    final metric = path.computeMetrics().first;
+    final dot = Paint()..color = colors.primary;
+    final halo = Paint()..color = colors.primary.withValues(alpha: 0.18);
+    for (var i = 0; i < 6; i++) {
+      final t = (loop.value + i / 6) % 1;
+      final at = metric.getTangentForOffset(metric.length * t)!.position;
+      canvas.drawCircle(at, 8, halo);
+      canvas.drawCircle(at, 3, dot);
+    }
+
+    for (var i = 0; i < points.length; i++) {
+      final active = i == selected;
+      canvas.drawCircle(points[i], 16, Paint()..color = colors.surfaceContainer);
+      canvas.drawCircle(
+        points[i],
+        16,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = active ? colors.primary : colors.outline,
+      );
+      final pulse = math.sin(loop.value * math.pi * 12);
+      canvas.drawCircle(points[i], active ? 7 + 2 * pulse : 4, dot);
+      if (!active) continue;
+      // Rotating dashed ring.
+      final ring = Rect.fromCircle(center: points[i], radius: 26);
+      final arc = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = colors.primary;
+      for (var k = 0; k < 6; k++) {
+        final start = loop.value * math.pi * 2 + k * math.pi / 3;
+        canvas.drawArc(ring, start, math.pi / 5, false, arc);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WirePainter old) =>
+      old.selected != selected ||
+      old.colors != colors ||
+      old.points.first != points.first ||
+      old.points.last != points.last;
+}

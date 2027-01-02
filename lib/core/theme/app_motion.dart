@@ -9,6 +9,8 @@ abstract final class AppMotion {
   static const Duration intro = Duration(milliseconds: 1800);
   static const Duration scroll = Duration(milliseconds: 700);
   static const Duration visualLoop = Duration(seconds: 6);
+  static const Duration dwell = Duration(seconds: 6);
+  static const Duration emerge = Duration(milliseconds: 2600);
   static const Duration ambientLoop = Duration(seconds: 18);
 
   static const Curve standard = Curves.easeOutCubic;
