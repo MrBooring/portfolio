@@ -102,7 +102,7 @@ CI build artifacts cannot be downloaded from the session either.
 
 ## Motion redesign (done, on `motion-showcase`, CI green)
 - Experience: a light tours oldest to newest in a loop, autoplaying (`features/experience/`), with a
-  problem / solution / impact card and full points under "Details". Story text is in
+  card with a "Problem statement" and one paragraph on the solution and impact. Story text is in
   `data/portfolio_content.dart` and awaits the owner's corrections.
 - Projects: particle-morph showcase (`features/projects/particle_field.dart`,
   `project_showcase.dart`). "More work" stays as a grid.

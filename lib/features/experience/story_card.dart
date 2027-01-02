@@ -8,20 +8,16 @@ import '../../core/widgets/glow_card.dart';
 import '../../core/widgets/tech_chip.dart';
 import '../../data/models/experience.dart';
 
-/// One role told as problem, solution and impact.
+/// One role: a problem statement, then what was done about it.
 class StoryCard extends StatelessWidget {
   const StoryCard({
     super.key,
     required this.experience,
     required this.active,
-    required this.detailsOpen,
-    required this.onToggleDetails,
   });
 
   final Experience experience;
   final bool active;
-  final bool detailsOpen;
-  final VoidCallback onToggleDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -86,56 +82,27 @@ class StoryCard extends StatelessWidget {
       ],
     );
 
-    final parts = [
-      ('Problem', experience.problem),
-      ('Solution', experience.solution),
-      ('Impact', experience.impact),
-    ];
     final story = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < parts.length; i++)
-          _arrive(
-            t,
-            0.2 + i * 0.17,
-            Container(
-              margin: const EdgeInsets.only(bottom: AppSpacing.md),
-              padding: const EdgeInsets.only(left: AppSpacing.md),
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: primary.withValues(alpha: 0.3 + i * 0.35),
-                    width: 2,
-                  ),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    parts[i].$1.toUpperCase(),
-                    style: theme.textTheme.labelSmall?.copyWith(color: primary),
-                  ),
-                  const SizedBox(height: AppSpacing.xxs),
-                  Text(parts[i].$2, style: theme.textTheme.bodyLarge),
-                ],
-              ),
-            ),
-          ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            onPressed: onToggleDetails,
-            icon: Icon(detailsOpen ? Icons.expand_less : Icons.expand_more),
-            label: Text(detailsOpen ? 'Hide details' : 'Details'),
+        _arrive(
+          t,
+          0.2,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Problem statement', style: theme.textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.xs),
+              Text(experience.problem, style: theme.textTheme.bodyLarge),
+            ],
           ),
         ),
-        if (detailsOpen)
-          for (final point in experience.points)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: Text('–  $point', style: theme.textTheme.bodyMedium),
-            ),
+        const SizedBox(height: AppSpacing.lg),
+        _arrive(
+          t,
+          0.45,
+          Text(experience.story, style: theme.textTheme.bodyLarge),
+        ),
       ],
     );
 

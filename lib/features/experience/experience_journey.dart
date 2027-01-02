@@ -45,7 +45,6 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
   int _index = 0;
   double _glideFrom = 0;
   bool _paused = false;
-  bool _details = false;
   bool _started = false;
 
   int get _last => widget.roles.length - 1;
@@ -64,7 +63,7 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
 
   /// Runs or holds the tour. Ticks only happen while it is on screen.
   void _sync() {
-    if (context.reduceMotion || _paused || _details) {
+    if (context.reduceMotion || _paused) {
       _leg.stop();
     } else if (!_glide.isAnimating && !_leg.isAnimating) {
       _leg.forward();
@@ -93,10 +92,7 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
 
   void _onLegEnd(AnimationStatus status) {
     if (status != AnimationStatus.completed) return;
-    setState(() {
-      _index = (_index + 1) % widget.roles.length;
-      _details = false;
-    });
+    setState(() => _index = (_index + 1) % widget.roles.length);
     _leg.forward(from: 0);
   }
 
@@ -105,10 +101,7 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
       ..stop()
       ..value = 0;
     _glideFrom = _position.value.clamp(0, _last.toDouble());
-    setState(() {
-      _index = index;
-      _details = false;
-    });
+    setState(() => _index = index);
     if (context.reduceMotion) {
       _position.value = index.toDouble();
     } else {
@@ -119,16 +112,7 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
   }
 
   void _togglePlay() {
-    setState(() {
-      _paused = !_paused;
-      if (!_paused) _details = false;
-    });
-    _sync();
-  }
-
-  /// Open details hold the tour until they are closed.
-  void _toggleDetails() {
-    setState(() => _details = !_details);
+    setState(() => _paused = !_paused);
     _sync();
   }
 
@@ -143,7 +127,7 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final playLabel = _paused || _details ? 'Play' : 'Pause';
+    final playLabel = _paused ? 'Play' : 'Pause';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -163,8 +147,6 @@ class _ExperienceJourneyState extends State<ExperienceJourney>
               StoryCard(
                 experience: widget.roles[i],
                 active: i == _index,
-                detailsOpen: i == _index && _details,
-                onToggleDetails: _toggleDetails,
               ),
           ],
         ),
