@@ -30,15 +30,16 @@ class _ContactSectionState extends State<ContactSection> {
 
   Future<void> _copy() async {
     final messenger = ScaffoldMessenger.of(context);
+    final email = context.content.profile.email;
     try {
       await Clipboard.setData(
-        ClipboardData(text: context.content.profile.email),
+        ClipboardData(text: email),
       );
     } catch (error) {
       debugPrint('Copy failed: $error');
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Could not copy. Email: ${context.content.profile.email}'),
+          content: Text('Could not copy. Email: $email'),
         ),
       );
       return;
