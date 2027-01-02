@@ -115,9 +115,17 @@ CI build artifacts cannot be downloaded from the session either.
 3. Skills are now three drifting rows (owner found the card grid too big).
 4. Not approved yet: About as instrument dials.
 
-## Next session (Phase 6, not started)
+## Phase 6 (done, CI green)
 
-1. Owner request: move "Measured impact" (Achievements) and "Technical toolkit" (Skills) to directly after the hero, in that order, then About, Experience, Projects, Education, Contact.
-   - Reorder in `lib/app/portfolio_page.dart`; check nav link order (`portfolio_section.dart`), active-link scroll logic and tests.
-2. Phase 6: motion polish, responsiveness, mobile nav, overflow, performance, accessibility and reduced motion.
-3. Work from branch `phase-5-closing`.
+- Order is now Hero, Measured impact, Technical toolkit, About, Experience, Projects, Education, Contact. Nav links follow it.
+- Keyboard scrolling (Page Up/Down and default shortcuts), mobile menu closes on outside tap or Escape, skill rows hold on touch.
+- Background grid paints once instead of every frame.
+- Long link labels wrap; tests walk the whole page at five sizes, including larger text.
+- Browser reduced-motion preference is handled by the Flutter web engine.
+
+## Remaining
+
+1. Owner visual check on desktop and a real phone, including frame rate.
+2. Owner to verify the wording of the experience stories and figures.
+3. Run `flutter pub get` and commit `pubspec.lock`.
+4. Deployment (owner, later). Latest work is on `phase-5-closing`, not merged into `main`.
