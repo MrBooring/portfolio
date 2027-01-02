@@ -130,6 +130,8 @@ CI build artifacts cannot be downloaded from the session either.
 - Eased mouse wheel scrolling; blur reveal removed; each section on its own layer.
 - Preview tags assume the site is served from https://mrbooring.github.io/.
 
+- Hero: "SV." forms once from particles (`particle_logo.dart`); owner is trying it, easy to remove.
+
 ## Remaining
 
 1. Owner visual check on desktop and a real phone, including frame rate.

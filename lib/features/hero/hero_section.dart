@@ -10,6 +10,7 @@ import '../../core/widgets/app_button.dart';
 import '../../core/widgets/social_link.dart';
 import '../../data/portfolio_content.dart';
 import 'architecture_visual.dart';
+import 'particle_logo.dart';
 import 'reveal_text.dart';
 
 class HeroSection extends StatefulWidget {
@@ -63,6 +64,10 @@ class _HeroSectionState extends State<HeroSection>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ParticleLogo(
+          height: context.responsive(mobile: 64.0, desktop: 96.0),
+        ),
+        const SizedBox(height: AppSpacing.lg),
         _fade(
           0,
           Text(
