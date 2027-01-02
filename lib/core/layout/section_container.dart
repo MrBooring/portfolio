@@ -6,7 +6,14 @@ import 'responsive.dart';
 
 /// Centres a section and applies the page gutters.
 class SectionContainer extends StatelessWidget {
-  const SectionContainer({super.key, required this.child});
+  const SectionContainer({
+    super.key,
+    required this.child,
+    this.compact = false,
+  });
+
+  /// Halves the vertical padding so a section can fit one screen.
+  final bool compact;
 
   final Widget child;
 
@@ -16,10 +23,11 @@ class SectionContainer extends StatelessWidget {
       padding: EdgeInsets.symmetric(
         horizontal: context.pageGutter,
         vertical: context.responsive(
-          mobile: AppSpacing.sectionMobile,
-          tablet: AppSpacing.sectionTablet,
-          desktop: AppSpacing.sectionDesktop,
-        ),
+              mobile: AppSpacing.sectionMobile,
+              tablet: AppSpacing.sectionTablet,
+              desktop: AppSpacing.sectionDesktop,
+            ) *
+            (compact ? 0.5 : 1),
       ),
       child: Center(
         child: ConstrainedBox(

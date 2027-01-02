@@ -101,10 +101,12 @@ CI build artifacts cannot be downloaded from the session either.
   theming fixes for light and dark mode).
 
 ## Motion redesign (done, on `motion-showcase`, CI green)
-- Experience: one-screen signal pipeline (`features/experience/pipeline_wire.dart`).
+- Experience: a light travels oldest to newest once (`features/experience/`), with a
+  problem / solution / impact card and full points under "Details". Story text is in
+  `data/portfolio_content.dart` and awaits the owner's corrections.
 - Projects: particle-morph showcase (`features/projects/particle_field.dart`,
   `project_showcase.dart`). "More work" stays as a grid.
-- Both auto-advance until a visitor picks one, pause on hover and off screen.
+- Projects auto-advance until picked and pause on hover. Both pause off screen.
 - Not yet checked visually or on a real phone (particle performance).
 
 ## Next steps

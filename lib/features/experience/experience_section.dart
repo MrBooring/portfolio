@@ -1,15 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/layout/responsive.dart';
 import '../../core/layout/section_container.dart';
 import '../../core/motion/active_when_visible.dart';
-import '../../core/motion/auto_cycle.dart';
 import '../../core/motion/reveal_on_scroll.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/section_header.dart';
 import '../../data/portfolio_content.dart';
-import 'pipeline_wire.dart';
-import 'role_card.dart';
+import 'experience_journey.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({super.key});
@@ -18,6 +15,7 @@ class ExperienceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final roles = PortfolioContent.experience.reversed.toList();
     return SectionContainer(
+      compact: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -27,34 +25,11 @@ class ExperienceSection extends StatelessWidget {
               title: 'Where I have built',
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
+          const SizedBox(height: AppSpacing.lg),
           RevealOnScroll(
             child: ActiveWhenVisible(
-              child: AutoCycle(
-                count: roles.length,
-                // Open on the current role.
-                initial: roles.length - 1,
-                builder: (context, index, dwell, select) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    PipelineWire(
-                      roles: roles,
-                      selected: index,
-                      onSelected: select,
-                      showNames: context.screenSize != ScreenSize.mobile,
-                    ),
-                    // Sized to the tallest role, so the page never jumps.
-                    IndexedStack(
-                      index: index,
-                      sizing: StackFit.passthrough,
-                      children: [
-                        for (var i = 0; i < roles.length; i++)
-                          RoleCard(experience: roles[i], active: i == index),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              enterAt: 0.7,
+              child: ExperienceJourney(roles: roles),
             ),
           ),
         ],

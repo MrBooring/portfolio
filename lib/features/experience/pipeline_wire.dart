@@ -15,7 +15,11 @@ class PipelineWire extends StatefulWidget {
     required this.selected,
     required this.onSelected,
     required this.showNames,
+    required this.position,
   });
+
+  /// Where the light is along the wire, from 0 to 1.
+  final Animation<double> position;
 
   /// Oldest first.
   final List<Experience> roles;
@@ -31,7 +35,8 @@ class PipelineWire extends StatefulWidget {
 
 class _PipelineWireState extends State<PipelineWire>
     with SingleTickerProviderStateMixin {
-  static const double _height = 190;
+  static const double _height = 164;
+  static const double _inset = AppSpacing.lg;
 
   late final AnimationController _loop = AnimationController(
     vsync: this,
@@ -55,8 +60,8 @@ class _PipelineWireState extends State<PipelineWire>
   }
 
   static Offset _node(int i, int count, double width) {
-    final slot = width / count;
-    return Offset(slot * (i + 0.5), i.isEven ? 100 : 48);
+    final step = (width - _inset * 2) / (count - 1);
+    return Offset(_inset + step * i, i.isEven ? 90 : 42);
   }
 
   @override
@@ -71,6 +76,7 @@ class _PipelineWireState extends State<PipelineWire>
           final points = [
             for (var i = 0; i < count; i++) _node(i, count, width),
           ];
+          final slot = math.min(140.0, (width - _inset * 2) / (count - 1));
           return Stack(
             children: [
               Positioned.fill(
@@ -78,6 +84,7 @@ class _PipelineWireState extends State<PipelineWire>
                   child: CustomPaint(
                     painter: _WirePainter(
                       loop: _loop,
+                      position: widget.position,
                       points: points,
                       selected: widget.selected,
                       colors: theme.colorScheme,
@@ -87,9 +94,10 @@ class _PipelineWireState extends State<PipelineWire>
               ),
               for (var i = 0; i < count; i++)
                 Positioned(
-                  left: points[i].dx - width / count / 2,
+                  // Labels stay inside the edges at both ends.
+                  left: (points[i].dx - slot / 2).clamp(0.0, width - slot),
                   top: points[i].dy - AppSpacing.lg,
-                  width: width / count,
+                  width: slot,
                   child: _NodeButton(
                     key: ValueKey('role-node-$i'),
                     role: widget.roles[i],
@@ -161,10 +169,13 @@ class _NodeButton extends StatelessWidget {
 class _WirePainter extends CustomPainter {
   _WirePainter({
     required this.loop,
+    required this.position,
     required this.points,
     required this.selected,
     required this.colors,
-  }) : super(repaint: loop);
+  }) : super(repaint: Listenable.merge([loop, position]));
+
+  final Animation<double> position;
 
   final Animation<double> loop;
   final List<Offset> points;
@@ -191,11 +202,30 @@ class _WirePainter extends CustomPainter {
     final metric = path.computeMetrics().first;
     final dot = Paint()..color = colors.primary;
     final halo = Paint()..color = colors.primary.withValues(alpha: 0.18);
-    for (var i = 0; i < 6; i++) {
-      final t = (loop.value + i / 6) % 1;
-      final at = metric.getTangentForOffset(metric.length * t)!.position;
-      canvas.drawCircle(at, 8, halo);
-      canvas.drawCircle(at, 3, dot);
+    // The trail travelled so far stays lit.
+    final head = metric.length * position.value;
+    canvas.drawPath(
+      metric.extractPath(0, head),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = colors.primary,
+    );
+    // Beam from the selected node down to its card.
+    canvas.drawLine(
+      points[selected] + const Offset(0, 26),
+      Offset(points[selected].dx, size.height),
+      Paint()..color = colors.primary.withValues(alpha: 0.35),
+    );
+    for (var i = 7; i >= 0; i--) {
+      final at = metric
+          .getTangentForOffset(math.max(0.0, head - i * 9))!
+          .position;
+      canvas.drawCircle(
+        at,
+        8.0 - i * 0.8,
+        Paint()..color = colors.primary.withValues(alpha: 1 - i * 0.12),
+      );
     }
 
     for (var i = 0; i < points.length; i++) {

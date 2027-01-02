@@ -44,6 +44,11 @@ abstract final class PortfolioContent {
   /// Newest first.
   static const List<Experience> experience = [
     Experience(
+      headline: '1100 → 120ms',
+      headlineCaption: 'Web interaction delay (INP)',
+      problem: 'Interactions in a wealth management web app were slow to respond, at about 1100ms INP.',
+      solution: 'I worked on web interaction performance, while building account, statement and preference features on a feature-based MVVM architecture.',
+      impact: 'INP fell to about 120ms, an 89% improvement.',
       shortName: 'Mphasis',
       years: '2026 – now',
       company: 'Mphasis Limited',
@@ -63,6 +68,11 @@ abstract final class PortfolioContent {
       stack: ['Flutter', 'Riverpod', 'Dio', 'GoRouter'],
     ),
     Experience(
+      headline: 'Razorpay',
+      headlineCaption: 'Payment gateway integrated',
+      problem: 'A business finance app had to bring payments, orders and teamwork together.',
+      solution: 'I developed payment management, order tracking and collaboration features, and integrated the Razorpay gateway.',
+      impact: 'Payments, orders and team collaboration are handled in one app.',
       shortName: 'Kranti',
       years: '2025 – 26',
       company: 'Kranti Dynamics',
@@ -78,6 +88,11 @@ abstract final class PortfolioContent {
       stack: ['Flutter', 'Razorpay'],
     ),
     Experience(
+      headline: '12%',
+      headlineCaption: 'Smaller application',
+      problem: 'Three legacy modules were due for a rebuild.',
+      solution: 'I refactored them into modern Flutter components, working with the design and backend teams.',
+      impact: 'Application size dropped by 12% and the code became easier to maintain.',
       shortName: 'Kranti',
       years: '2024 – 25',
       company: 'Kranti Dynamics',
@@ -93,6 +108,11 @@ abstract final class PortfolioContent {
       stack: ['Flutter'],
     ),
     Experience(
+      headline: '15%',
+      headlineCaption: 'Less development time',
+      problem: 'New projects needed a reusable starting point.',
+      solution: 'I led the creation of modular templates for future projects.',
+      impact: 'Development time fell by 15% and front-end cycles sped up by 50%.',
       shortName: 'Pisyst',
       years: '2022 – 24',
       company: 'Pisyst India Pvt. Ltd',
